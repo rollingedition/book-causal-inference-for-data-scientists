@@ -257,7 +257,7 @@ qdldl==0.1.9.post1
     # via cvxpy
 requests==2.34.2
     # via scikit-uplift
-scikit-learn==1.9.1
+scikit-learn==1.10.0
     # via
     #   -r requirements.in
     #   causal-learn
