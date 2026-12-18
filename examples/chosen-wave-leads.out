@@ -1,0 +1,46 @@
+planted trend, wave-1 zones, relative per week (simulator): 0.15%
+planted trend starts, week: 30
+wave 1 chosen on, weeks 40 to 51: slope of untreated realised orders
+zones in wave 1 (n): 12
+never-treated zones (n): 12
+treated, before, orders per zone-week: 8401.8
+control, before, orders per zone-week: 9408.6
+2 by 2 DiD, ATT for wave-1 zone-weeks, weeks 52 to 59, orders per zone-week: 306.94
+true effect (simulator), ATT for wave-1 zone-weeks, weeks 52 to 59, orders per zone-week: 171.406
+2 by 2 minus the true ATT, relative to the true ATT: 79.1%
+interval: 95% from zone-clustered CR1 standard errors, 24 zones, t with 23 degrees of freedom
+lead (pre-trend), event time -8, week 44, treated minus control change from week 43, orders per zone-week: 102.00 [10.05, 193.95]
+true effect (simulator), wave-1 zones, week 44: 0.000
+lead (pre-trend), event time -7, week 45, treated minus control change from week 43, orders per zone-week: 55.92 [-25.29, 137.12]
+true effect (simulator), wave-1 zones, week 45: 0.000
+lead (pre-trend), event time -6, week 46, treated minus control change from week 43, orders per zone-week: 81.92 [-23.34, 187.17]
+true effect (simulator), wave-1 zones, week 46: 0.000
+lead (pre-trend), event time -5, week 47, treated minus control change from week 43, orders per zone-week: 190.42 [51.98, 328.86]
+true effect (simulator), wave-1 zones, week 47: 0.000
+lead (pre-trend), event time -4, week 48, treated minus control change from week 43, orders per zone-week: 195.92 [94.56, 297.27]
+true effect (simulator), wave-1 zones, week 48: 0.000
+lead (pre-trend), event time -3, week 49, treated minus control change from week 43, orders per zone-week: 160.42 [68.64, 252.20]
+true effect (simulator), wave-1 zones, week 49: 0.000
+lead (pre-trend), event time -2, week 50, treated minus control change from week 43, orders per zone-week: 143.50 [66.40, 220.60]
+true effect (simulator), wave-1 zones, week 50: 0.000
+lead (pre-trend), event time -1, week 51, treated minus control change from week 43, orders per zone-week: 201.83 [91.08, 312.59]
+true effect (simulator), wave-1 zones, week 51: 0.000
+lag, event time 0, week 52, effect in that week against week 43, wave-1 zones, orders per zone-week: 269.83 [146.88, 392.79]
+true effect (simulator), wave-1 zones, week 52: 41.553
+lag, event time 1, week 53, effect in that week against week 43, wave-1 zones, orders per zone-week: 194.25 [101.31, 287.19]
+true effect (simulator), wave-1 zones, week 53: 81.533
+lag, event time 2, week 54, effect in that week against week 43, wave-1 zones, orders per zone-week: 332.08 [212.01, 452.16]
+true effect (simulator), wave-1 zones, week 54: 120.001
+lag, event time 3, week 55, effect in that week against week 43, wave-1 zones, orders per zone-week: 412.17 [283.08, 541.25]
+true effect (simulator), wave-1 zones, week 55: 157.017
+lag, event time 4, week 56, effect in that week against week 43, wave-1 zones, orders per zone-week: 458.33 [323.69, 592.98]
+true effect (simulator), wave-1 zones, week 56: 192.638
+lag, event time 5, week 57, effect in that week against week 43, wave-1 zones, orders per zone-week: 435.17 [285.10, 585.23]
+true effect (simulator), wave-1 zones, week 57: 226.919
+lag, event time 6, week 58, effect in that week against week 43, wave-1 zones, orders per zone-week: 484.83 [370.33, 599.34]
+true effect (simulator), wave-1 zones, week 58: 259.914
+lag, event time 7, week 59, effect in that week against week 43, wave-1 zones, orders per zone-week: 527.83 [383.11, 672.56]
+true effect (simulator), wave-1 zones, week 59: 291.672
+leads whose interval excludes zero (of 8): 6
+joint test, all 8 leads zero, F (CR1, 8 and 23 degrees of freedom): 4.45
+joint test, all 8 leads zero, p (CR1, 8 and 23 degrees of freedom): 0.0023

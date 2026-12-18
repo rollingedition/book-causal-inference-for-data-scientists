@@ -1,0 +1,12 @@
+true effect (simulator), ATT for buyers, orders per user: 0.245
+true effect (simulator), ATE for all users, orders per user: 0.237
+naive difference, buyers minus others (ATT is the target), orders per user: 0.71 [0.58, 0.83]
+adjusted OLS pass coefficient (not an ATT), orders per user: 0.131 [0.059, 0.203]
+naive difference, distance from the true ATT, orders per user: 0.470
+naive difference, distance from the true ATT, relative: 191.9%
+naive difference, interval contains the true ATT: no
+adjusted OLS pass coefficient, distance from the true ATT, orders per user: -0.114
+adjusted OLS pass coefficient, distance from the true ATT, relative: -46.4%
+adjusted OLS pass coefficient, interval contains the true ATT: no
+adjusted OLS pass coefficient, below the true ATT, orders per user: 0.114
+figure: figures/naive-adjusted-true.svg

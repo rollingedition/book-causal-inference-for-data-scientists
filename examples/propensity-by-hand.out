@@ -1,0 +1,12 @@
+covariates in the choice model: 53 plus an intercept (zone indicators stand in for city)
+users, buyers and others: 20,000, 5,467, 14,533
+Newton steps to converge: 8
+coefficient, intercept: by hand | scikit-learn: -12.662 | -12.662
+coefficient, pre_orders: by hand | scikit-learn: 0.031 | 0.031
+coefficient, log_basket: by hand | scikit-learn: 1.681 | 1.681
+coefficient, new: by hand | scikit-learn: -1.113 | -1.113
+coefficient, office: by hand | scikit-learn: -3.150 | -3.150
+coefficient, Android: by hand | scikit-learn: -0.332 | -0.332
+coefficient, web: by hand | scikit-learn: -0.851 | -0.851
+largest absolute difference, all coefficients: 0.000
+score, 1st, 50th and 99th percentile of users: 0.013 | 0.215 | 0.815

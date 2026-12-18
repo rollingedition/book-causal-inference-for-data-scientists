@@ -1,0 +1,11 @@
+chain, x and y given nothing: dependent
+chain, x and y given m: independent
+fork, x and y given nothing: dependent
+fork, x and y given c: independent
+collider, x and y given nothing: independent
+collider, x and y given k: dependent
+collider with a descendant, x and y given nothing: independent
+collider with a descendant, x and y given k: dependent
+collider with a descendant, x and y given d: dependent
+collider, the path from x to y given nothing: 1 path, blocked
+collider, the path from x to y given k: 1 path, open

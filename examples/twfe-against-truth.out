@@ -1,0 +1,10 @@
+zones (n): 48
+zone-weeks (n): 3,744
+treated zone-weeks (n): 648
+clusters for the standard errors (zones, n): 48
+TWFE pooled coefficient, pyfixest (orders per zone-week): 275.40
+TWFE pooled coefficient, by hand (orders per zone-week): 275.40
+standard error, pyfixest, by zone (orders per zone-week): 23.25
+standard error, by hand, by zone (orders per zone-week): 23.01
+true effect (simulator), ATT over treated zone-weeks (orders per zone-week): 355.57
+TWFE pooled coefficient minus the true effect, relative: -22.5%

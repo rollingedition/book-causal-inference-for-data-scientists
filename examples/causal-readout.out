@@ -1,0 +1,15 @@
+clean world, estimand: the ATE for the main estimate (average effect of the pass over all users, orders per user); the pass coefficient for the refuters; the partially linear coefficient for the bound
+clean world, main estimate, AIPW, ATE: 0.193
+clean world, main estimate, AIPW, ATE, 95 percent interval (bootstrap of scores over users), lower: 0.059
+clean world, main estimate, AIPW, ATE, 95 percent interval (bootstrap of scores over users), upper: 0.328
+clean world, true effect (simulator), ATE over all users: 0.237
+clean world, linear regression, pass coefficient, the estimate the refuters refit: 0.211
+clean world, refuter, placebo treatment, new coefficient: -0.006
+clean world, refuter, random common cause, new coefficient: 0.211
+clean world, refuter, data subset 80 percent, new coefficient: 0.214
+clean world, partially linear estimate, DoubleML, orders per user: 0.203
+clean world, true effect (simulator), variance-weighted average of effects, orders per user: 0.244
+clean world, sensitivity bound at cf_y and cf_d 0.03, rho 1, lower: 0.031
+clean world, sensitivity bound at cf_y and cf_d 0.03, rho 1, upper: 0.375
+clean world, sensitivity bound confidence interval, lower: -0.039
+clean world, sensitivity bound confidence interval, upper: 0.445

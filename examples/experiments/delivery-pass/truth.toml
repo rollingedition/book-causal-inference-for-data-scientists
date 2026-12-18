@@ -1,0 +1,25 @@
+schema = 1
+experiment = "delivery-pass"
+loads_from = "scenario"
+
+# Expected values from the truth functions (lib/world.py), at ROOT_SEED. Never read by analysis.
+
+[truth.ate]
+estimand = "ATE"
+planted = "direct 0.06 x m_new x m_small x (1 - office) and fee channel, all users, orders per user"
+expected_value = 0.237264
+
+[truth.att]
+estimand = "ATT"
+planted = "as above, holders only, orders per user"
+expected_value = 0.244822
+
+[truth.att_relative]
+estimand = "ATT relative to the holders' no-pass mean"
+planted = "as above, relative"
+expected_value = 0.090899
+
+[truth.fee_share]
+estimand = "fee channel share of the ATT"
+planted = "exp(-0.0098 x M_i/100), M_i expected fee per order"
+expected_value = 0.352636

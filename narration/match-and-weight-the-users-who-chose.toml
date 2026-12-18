@@ -1,0 +1,32 @@
+# Chapter match-and-weight-the-users-who-chose's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.propensity-by-hand]
+say = "The code fits the choice model by hand, with Newton's method, on the users' covariates, and fits it again with scikit-learn. It prints the number of Newton steps, the largest difference between the two sets of coefficients, and the score's percentiles. It converges in {{out:propensity-by-hand:Newton steps to converge}} steps, and the largest difference is {{out:propensity-by-hand:largest absolute difference, all coefficients}}."
+
+[examples.overlap]
+say = "The code draws the propensity score for buyers and other users as two overlaid histograms, with dashed lines at the trimming bounds. It prints the range where the two groups overlap, the users with no comparable counterpart, how many users a trim to 0.1 and 0.9 would drop, and how many buyers and other users sit below 0.1. It also prints each estimand's simulator truth, for all users and for the users kept."
+
+[examples.balance-table]
+say = "The code prints the standardised mean difference of each covariate and each zone indicator, before weighting and after each set of weights. It prints the log basket's difference before weighting, and the largest difference over the zone indicators before weighting and after each set of weights. It also counts the covariates and zone indicators under 0.1 after the ATT weights, and asserts that every one is under 0.1."
+
+[examples.match-for-att]
+say = "The code matches each buyer to the non-buyer with the nearest score, once with replacement and once without. It prints the matched ATT both ways, beside the simulator's true ATT for buyers. It then prints how far each buyer's match lies in score, for all buyers and for the highest-scoring tenth, and a percentile bootstrap interval for the version with replacement, with the method on its own line."
+
+[examples.weight-for-ate]
+say = "The code weights users by the inverse of the probability of their choice, and prints the stabilised, normalised estimate of the ATE with its interval. It then prints the ATT by weighting, the largest weights, and the estimates after clipping and after trimming, each beside its own simulator truth."
+
+[examples.dowhy-agrees]
+say = "The code gives the book's score to DoWhy and checks that DoWhy's matching and weighting estimates agree with the book's. It prints each pair of estimates, the book's first. It then prints DoWhy's matching ATE, which matches in both directions, beside the ATE truth."
+
+[terms]
+"ATT" = "A T T"
+"ATE" = "A T E"
+"ATC" = "A T C"
+"IPW" = "I P W"
+"HC1" = "H C one"
+
+[words]
+"Hájek" = "HAH-yek"

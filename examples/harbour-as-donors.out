@@ -1,0 +1,10 @@
+donors with the other Harbour zones (n): 47
+other Harbour zones among them (n): 15
+weight on the other Harbour zones, total: 0.536
+pre-period RMSPE with Harbour donors, orders per zone-week: 74.1
+pre-period RMSPE without them, orders per zone-week: 81.4
+estimate with Harbour donors, gap over weeks 40 to 51, orders per zone-week: 400.6
+estimate without them, gap over weeks 40 to 51, orders per zone-week: 496.9
+planted spillover on the other Harbour zones from week 40: 3.0%
+expected effect (simulator), ATT for the pilot, weeks 40 to 51, orders per zone-week: 539.7
+estimate on the simulator's noise-free panel, orders per zone-week: 539.7

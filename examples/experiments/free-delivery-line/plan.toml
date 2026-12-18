@@ -1,0 +1,14 @@
+schema = 1
+name = "free-delivery-line"
+title = "Free delivery at 4,000 cents, with bunching"
+question = "What happens to the chance of returning at the free-delivery line, and does a density test see the bunching that comes with it?"
+estimand = "effect at the line on the return rate (orders at 4,000 cents or more, against just below)"
+unit = "user (one eligible order each)"
+window = "14 days after the order"
+treatment = "an order of 4,000 cents or more ships free"
+outcome = "returned within 14 days (0 or 1)"
+population = "60,000 users, one eligible order each"
+assumed_graph = ["natural_basket -> basket", "bunch -> basket", "basket -> above_line", "above_line -> returned", "bunch -> returned", "basket -> returned"]
+method = "Sharp discontinuity at 4,000 cents: local linear fits at bandwidths 200, 400 and 600 cents; a robust bias correction with the pilot equal to the bandwidth; a density test by a local quadratic of the empirical distribution at the line, with a bootstrap over users for its standard error; a donut that drops 150 cents on each side of the line."
+seeds = ["scenario/free-delivery-line/basket", "scenario/free-delivery-line/bunch", "scenario/free-delivery-line/topup", "scenario/free-delivery-line/return", "world/users/* (shared)"]
+notes = "Bunching: natural baskets in [3,400, 4,000) top up with probability 0.30 to a basket in [4,000, 4,150). Buncher return bump +0.08 is a selection effect; the line's own effect is +0.06. The density test was recalibrated (a chi-square over fitted bins was too liberal); see notes/probes/simulator-users.md."

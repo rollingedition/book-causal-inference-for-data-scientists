@@ -1,0 +1,6 @@
+observed baskets from 3,400 to 3,999 cents (n): 3,741
+observed baskets from 4,000 to 4,149 cents (n): 2,593
+true natural baskets from 4,000 to 4,149 cents (simulator, before top-ups): 999
+density test with the bunchers, log density ratio at 4,000 cents, bandwidth 400 cents: 1.475 [1.355, 1.594] p < 0.001
+density test without the bunchers (simulator), log density ratio at 4,000 cents: -0.017 [-0.145, 0.111] p = 0.794
+true jump in the density (simulator), natural baskets, log ratio: 0.000

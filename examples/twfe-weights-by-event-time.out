@@ -1,0 +1,20 @@
+event times 0 to 9, share of TWFE weight: 73.3%
+event times 0 to 9, share of treated zone-weeks: 55.6%
+event times 0 to 9, true effect (simulator): 213.4
+event times 10 to 17, share of TWFE weight: 22.4%
+event times 10 to 17, share of treated zone-weeks: 29.6%
+event times 10 to 17, true effect (simulator): 485.9
+event times 18 to 25, share of TWFE weight: 4.3%
+event times 18 to 25, share of treated zone-weeks: 14.8%
+event times 18 to 25, true effect (simulator): 628.0
+negative TWFE weights on treated zone-weeks (n): 0
+TWFE on expected outcomes, simulator (orders per zone-week): 280.76
+TWFE on expected outcomes, relative to the truth: -21.0%
+effect by event time only, TWFE relative to the truth: -20.7%
+effect by cohort only, TWFE relative to the truth: 0.7%
+treated against never, share of the expected miss: 6.2%
+treated against never, part of the expected miss (orders per zone-week): -4.6
+earlier against later, share of the expected miss: 52.9%
+earlier against later, part of the expected miss (orders per zone-week): -39.6
+later against already treated, share of the expected miss: 40.9%
+later against already treated, part of the expected miss (orders per zone-week): -30.6

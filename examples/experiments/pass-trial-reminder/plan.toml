@@ -1,0 +1,14 @@
+schema = 1
+name = "pass-trial-reminder"
+title = "A message that also changes orders directly (broken exclusion)"
+question = "What does the Wald estimate get wrong when the message has its own effect on orders?"
+estimand = "LATE (compliers), with the Wald bias from the broken exclusion"
+unit = "user"
+window = "pre: 8 weeks before the message; outcome: 8 weeks from the message"
+treatment = "pass purchased after the message"
+outcome = "orders in the 8 weeks (count)"
+population = "40,000 users; 20,000 messaged (exact half); household terms on; own streams"
+assumed_graph = ["messaged -> pass", "messaged -> orders", "type -> pass", "household -> pass", "household -> orders", "pass -> orders"]
+method = "Wald (IV) estimator, compared with the LATE truth. The exclusion check: pre-period orders by message arm should match (they do, by construction)."
+seeds = ["scenario/pass-trial-reminder/orders_pre", "scenario/pass-trial-reminder/orders_post", "scenario/pass-trial-reminder/assign", "scenario/pass-trial-reminder/type", "world/users/* (shared)", "world/households/size", "analysis/{example_id}/bootstrap"]
+notes = "Messaged users get +2% on orders whether or not they buy: the exclusion restriction is broken on purpose. The Wald estimate's bias is about 69% of the LATE in the planted world."

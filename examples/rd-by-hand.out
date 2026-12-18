@@ -1,0 +1,12 @@
+users, all baskets (n): 60,000
+true effect (simulator), effect at the line, in percentage points: 6.0%
+users within 200 cents of the line (n): 3,960
+local linear effect at the line, bandwidth 200 cents, in percentage points: 8.0% [0.5%, 15.5%]
+users within 400 cents of the line (n): 6,257
+local linear effect at the line, bandwidth 400 cents, in percentage points: 10.3% [5.1%, 15.6%]
+users within 600 cents of the line (n): 8,583
+local linear effect at the line, bandwidth 600 cents, in percentage points: 10.3% [6.1%, 14.6%]
+expected local linear effect at the line (simulator), bandwidth 400 cents, in percentage points: 11.8%
+expected local linear effect at the line, top-up users' extra returns taken out (simulator), bandwidth 400 cents, in percentage points: 6.0%
+users in the 100-cent bin just above the line (n): 1,739
+figure: figures/binned-outcomes.svg

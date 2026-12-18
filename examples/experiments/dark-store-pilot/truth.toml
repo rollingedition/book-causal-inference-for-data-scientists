@@ -1,0 +1,16 @@
+schema = 1
+experiment = "dark-store-pilot"
+loads_from = "panel"
+
+# Expected values from lib/panels.py `panel("dark-store-pilot")["truth"]`, at ROOT_SEED, second pass (panel user
+# scale 12). Never read by analysis.
+
+[truth.att_pilot_post]
+estimand = "effect on orders per zone-week in the pilot zone, weeks 40 to 51"
+planted = "+8% relative on orders, ramped over 2 weeks, as planted, times the panel user scale"
+expected_value = 539.710
+
+[truth.att_pilot_post_rel]
+estimand = "relative effect on orders in the pilot zone, weeks 40 to 51 (mean of tau)"
+planted = "+8% at full strength; week 40 is half"
+expected_value = 0.077

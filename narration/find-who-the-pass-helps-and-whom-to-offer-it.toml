@@ -1,0 +1,45 @@
+# Chapter find-who-the-pass-helps-and-whom-to-offer-it's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"examples/lib/metalearners.py" = "the metalearners module in the book kit"
+"dr_scores" = "the doubly robust scores function"
+"DR" = "D R"
+"DR-learner" = "D R learner"
+"CausalForestDML" = "causal forest D M L"
+"RMSE" = "root mean squared error"
+"Qini" = "Kee-nee"
+"μ_T" = "mu sub T"
+
+[examples.five-learners]
+say = "The code fits five meta-learners on the pass's logs: S, T, X, DR and R. It prints the simulator's true effect for each band of pre-period orders, with each band's buy rate. Then it prints each learner's mean estimate beside the true average effect, which is {{out:five-learners:true effect (simulator), ATE over all users, orders per user}}. Last, it prints each learner's error per user against each user's true effect, and that learner's correlation with the effect."
+
+[examples.causal-forest]
+say = "The code fits a causal forest with cross-fitting on the same logs. It prints the forest's doubly robust average effect, {{out:causal-forest:causal forest, doubly robust ATE, orders per user}}, with its standard error and its ninety-five percent interval, and whether that interval contains the simulator's true average. It prints a conservative bound from the per-user errors, labelled as not the interval. Then it prints the forest's error and correlation per user against each user's true effect."
+
+[examples.quintile-effects]
+say = "The code fits a forest on one random half of the users and ranks the other half by its predicted effect. It splits the ranked users into five groups of equal size. For each group it prints the predicted effect, a doubly robust estimate of the effect with its standard error, and the simulator's true effect. It ends with the gap between the top and bottom groups, estimated and true, and the estimate's standard error."
+
+[examples.qini-by-hand]
+say = "The code builds a Qini curve for each ranking of the discount offer's test users, on the scale of all test users, and computes each curve's area by hand, in orders. It prints the areas for the learners, for the pre-period rule and for the simulator's truth. It prints the truth's curve at twenty percent on the test's outcomes, and checks the ratio that the scikit-uplift library returns, on a binary outcome. It ends by drawing the curves as a figure."
+
+[examples.offer-budget]
+say = "The code offers the discount to the top twenty percent of the test users under each ranking, and under the simulator's truth. For each ranking it prints the estimated orders gained with its standard error, and the true gain. It prints each ranking's gain minus the random twenty percent's and minus the pre-period rule's, with a paired bootstrap standard error. It also prints the true mean effect among the users each ranking picks, and each ranking's overlap with the truth's picks."
+
+[[tables]]
+section = "uplift-on-the-discount-offer"
+starts = "| Ranking | Qini area (orders) |"
+say = "A table of the Qini area for each ranking, in orders, with the simulator's truth as the last row. The areas come from the qini-by-hand example."
+
+[[tables]]
+section = "checking-effects-without-the-truth"
+starts = "| Quintile | Predicted effect | Estimated effect (doubly robust) | True effect (simulator) |"
+say = "A table of the five quintiles of the ranked half of users, from the bottom to the top. Each row gives the predicted effect, the doubly robust estimate with its standard error, and the simulator's true effect, all in orders per user. The values come from the quintile-effects example."
+
+[[tables]]
+section = "offering-to-twenty-percent"
+starts = "| Ranking | Estimated gain (SE) | True gain at the budget | Over random 20% (paired SE) |"
+say = "A table with one row for each ranking, the random twenty percent baseline and the truth. Each row gives the estimated gain at the budget with its standard error, the true gain at the budget, and the gain over the random baseline with its paired standard error. The truth's row has only its true gain. The values come from the offer-budget example."
+

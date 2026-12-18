@@ -1,0 +1,20 @@
+schema = 1
+experiment = "pass-trial-message"
+loads_from = "scenario"
+
+# Expected values from the truth functions (lib/world.py), at ROOT_SEED. Never read by analysis.
+
+[truth.ate]
+estimand = "ATE (everyone)"
+planted = "pass effect per user, all users, orders per user"
+expected_value = 0.276696
+
+[truth.late_compliers]
+estimand = "LATE (compliers)"
+planted = "pass effect per user, compliers, orders per user"
+expected_value = 0.316025
+
+[truth.late_relative_to_ate]
+estimand = "|LATE - ATE| / ATE"
+planted = "design check (plan 2.3: at least 0.10)"
+expected_value = 0.142135

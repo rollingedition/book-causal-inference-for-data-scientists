@@ -1,0 +1,15 @@
+treated zone-weeks (n): 648
+event time 0, effect (orders per zone-week): 27.25
+event time 0, zone-weeks (n): 36
+event time 0, true effect (simulator): 43.74
+event time 7, effect (orders per zone-week): 271.35
+event time 7, zone-weeks (n): 36
+event time 7, true effect (simulator): 303.81
+event time 16, effect (orders per zone-week): 479.05
+event time 16, zone-weeks (n): 24
+event time 16, true effect (simulator): 546.89
+overall ATT, imputation, by hand (orders per zone-week): 345.76
+overall ATT, pyfixest did2s (orders per zone-week): 345.76
+true effect (simulator), ATT over treated zone-weeks (orders per zone-week): 355.57
+imputation overall, relative to the truth: -2.8%
+did2s, relative to the truth: -2.8%

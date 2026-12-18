@@ -1,0 +1,35 @@
+# Chapter draw-the-graph-before-the-data's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.d-separation-by-hand]
+say = "The code checks four small graphs by hand, a chain, a fork, a collider, and a collider with a descendant. For each it asks whether two variables are independent given a set, and it asserts each answer. It prints the answers, so the collider lines show that the pair is independent with nothing in the set and dependent once the collider is in it."
+
+[examples.collider-bias]
+say = "The code adds the in-app rating to the seven covariates and reruns the regression. It prints the pass coefficient with and without the rating, each with its interval, and the simulator's true ATT and ATE beside them. The rating is a collider, so the second estimate moves, and its interval leaves out the true ATT."
+
+[examples.mediator-bias]
+say = "The code runs the regression twice: once without the fee, which gives the total estimate, and once with the fee held fixed, which gives the direct estimate. It prints both with their intervals and the shift between them. It counts the non-buyers who pay no fee, and they are all office accounts, which is why the direct interval is wide. Last, it prints the simulator's truths: the share of the ATT that runs through the fee, and the share and size of the part that does not. The direct interval contains that size."
+
+[examples.adjustment-sets]
+say = "The code draws the pass graph, and finds the adjustment sets by hand and with DoWhy. It prints the set that the hand search finds, whether chapter 1's three covariates block every backdoor path, and the sets DoWhy returns, each sorted before printing. The figure shades the set on the graph."
+
+[examples.graph-check]
+say = "The code takes the independences the corrected graph implies and tests each one on the logs with a linear regression and a Wald test. It prints each p-value, the number tested and the number left out. The verdict uses Holm's rule at 5% within each graph's block: the smallest p-value must fall below 0.05 divided by the number of tests. The code prints that threshold and the number of rejections for each graph. It then runs the same tests on the earlier graph, and prints the five independences that graph implies and the corrected graph does not."
+
+[terms]
+"82(4)" = "volume eighty-two, issue four"
+"←" = "is caused by"
+"→" = "causes"
+"dagitty" = "dag itty"
+"d-separation" = "dee separation"
+"SUTVA" = "S U T V A"
+"PC" = "P C"
+"FCI" = "F C I"
+"log_basket" = "log basket"
+"pre_orders" = "pre orders"
+"U_rate" = "U rate"
+
+[words]
+"Hernán" = "Hernan"

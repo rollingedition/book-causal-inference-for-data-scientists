@@ -1,0 +1,55 @@
+# Chapter build-a-synthetic-control-for-one-zone's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.synthetic-by-hand]
+say = "The code fits non-negative weights on the North and Hill zones so that their weighted average tracks the pilot zone over weeks 0 to 39, the weeks before the store. It prints the five largest weights, the pilot's pre-period error as a share of its level, the estimate, the mean gap over weeks 40 to 51, relative to the synthetic control, and the simulator's expected effect on the pilot over the same weeks. It also prints the same average of the donors with equal weights, its pre-period error and its estimate, to show how far that average misses. The figure draws the pilot and its synthetic control over all 52 weeks, with the opening marked."
+
+[examples.pysyncon-agrees]
+say = "The code fits the pilot's donor weights with pysyncon's Synth once, with the predictor weights fixed to ones, which leaves its optimiser setting unused. It then reruns pysyncon's own inner solver with a tight tolerance on the predictor rows, rescaled as the library rescales them. It prints each pre-period error and each estimate beside the book's own, the difference in the estimate as a share of the book's, the largest difference between the two sets of weights, and how far the rows' standard deviations differ."
+
+[examples.placebo-ranks]
+say = "The code treats each North and Hill zone in turn as if it had opened in week 40, builds its synthetic control from the other zones, and divides its post-period error by its pre-period error. It ranks the pilot's ratio among all the units, the pilot and the placebo zones, largest first, and prints the pilot's rank, the largest placebo ratio, and the smallest permutation p this design can give, which is one over the number of units."
+
+[examples.proposition-99]
+say = "The code fits a synthetic California from the CDC's cigarette sales table, using the donor states that remain after the exclusions of Abadie, Diamond and Hainmueller, and it states that the design is outcome-only. It prints the pre-period error, the mean gap over 1989 to 2000 and over 2001 to 2019 in packs per capita, and each gap as a percent of the mean synthetic control. Then, as the paper does, it adds California to each placebo state's pool, and for each of two windows, 1989 to 2000 and 1989 to 2019, it ranks California's post-period error against its pre-period error among the placebo states. It prints California's ratio, rank and permutation p for each window, the largest placebo ratio, and the smallest p this design can give."
+
+[examples.harbour-as-donors]
+say = "The code fits the pilot's synthetic control twice over weeks 0 to 39: once with the North and Hill zones as donors, as the book does, and once with every other zone as well, including the other Harbour zones. It prints how many donors and how many Harbour zones the second fit has, the weight it puts on the other Harbour zones, both pre-period errors and both estimates. It also prints the spillover the simulator planted on those zones from week 40, the expected effect on the pilot, and the estimate on the simulator's noise-free panel."
+
+[[blocks]]
+section = "why-an-average-of-donors-fails"
+starts = "gap[t] = pilot[t] - sum over donors j of w[j] * donor[j, t]"
+say = "The formula says that each week's gap is the pilot's orders, less a weighted sum of the donors' orders, where each donor's weight is zero or more and the weights add up to one. The weights are chosen to make the squared gaps over the weeks before the store as small as they can be."
+
+[[tables]]
+section = "a-synthetic-california"
+starts = "| Years | Mean gap, packs per capita"
+say = "The table has one row for each range of years and two measures of California's gap: the mean gap in packs per capita, and the same gap as a percent of the mean synthetic California. The first row is 1989 to 2000 and the second is 2001 to 2019. Each cell holds a value the example printed."
+
+[[tables]]
+section = "weights-by-hand"
+starts = "| Zone | Weight |"
+say = "The table has one row for each of the five zones with the largest weights in the synthetic control, with each zone's weight from the example's printed output. The largest weight is on z-north-02."
+
+[terms]
+"the arXiv working copy, 1812.09970" = "the archive working copy"
+"111(12)" = "volume one hundred and eleven, issue twelve"
+"doi:10.1198/jasa.2009.ap08746" = "in the paper"
+"RMSPE" = "R M S P E"
+"SLSQP" = "S L S Q P"
+"pysyncon" = "pie sync con"
+"Nelder-Mead" = "Nelder Mead"
+"CDC" = "C D C"
+"ODC-By" = "O D C by"
+"post/pre" = "post over pre"
+"7nwe-3aj9" = "7 n w e 3 a j 9"
+"jasa.2009.ap08746" = "J A S A dot 2009 dot a p 0 8 7 4 6"
+"arXiv" = "archive"
+"400.6" = "four hundred point six"
+"ftol" = "F tol"
+"1e-14" = "one times ten to the minus fourteen"
+
+[words]
+"1970-2019" = "nineteen seventy to twenty nineteen"

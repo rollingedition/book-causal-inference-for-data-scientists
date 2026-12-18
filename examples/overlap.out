@@ -1,0 +1,13 @@
+overlap of the scores, both groups: 0.008 to 0.880
+buyers above the overlap (no control with a score that high): 27
+others below the overlap (no buyer with a score that low): 68
+trimmed to scores in [0.1, 0.9]: users dropped: 4,957 (24.8% of users)
+buyers dropped by the trim: 279
+others dropped by the trim: 4,678
+buyers with a score below 0.1: 272
+others with a score below 0.1: 4,678
+true effect (simulator), ATE over all users, orders per user: 0.237
+true effect (simulator), ATE over the users kept after trimming, orders per user: 0.244
+true effect (simulator), ATT over the buyers kept after trimming, orders per user: 0.243
+true effect (simulator), ATT over all buyers, orders per user: 0.245
+figure: figures/overlap-of-scores.svg

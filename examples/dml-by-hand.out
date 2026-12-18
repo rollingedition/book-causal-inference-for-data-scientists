@@ -1,0 +1,11 @@
+users (n): 20,000
+partially linear coefficient (a weighted average of effects, not the ATE), orders per user: 0.20 [0.12, 0.28]
+interactive estimate of the ATE, cross-fitted, orders per user: 0.19 [0.06, 0.32]
+interactive estimate of the ATE, propensity not clipped, orders per user: 0.16
+users with propensity clipped (n): 247
+true effect (simulator), ATE over all users, orders per user: 0.237
+true effect (simulator), ATT over the buyers, orders per user: 0.245
+true effect (simulator), variance-weighted average of effects, orders per user: 0.244
+interactive interval contains the true ATE (simulator): yes
+interval method: 95% percentile bootstrap over users, B = 500; cross-fitted per-user scores resampled, nuisances not refitted
+folds: 5, the book's shared folds; propensity clipped to [0.01, 0.99]

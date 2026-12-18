@@ -1,0 +1,33 @@
+# Chapter compare-before-and-after-against-zones-that-waited's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.two-by-two]
+say = "The code takes the first wave of dark stores and the never-treated zones, and averages orders per zone-week in four cells: each group before and after the opening. It takes the change in the treated zones less the change in the comparison zones, the difference in differences, and prints it beside the simulator's true average effect on the treated zones in the same weeks, with the relative distance between the estimate and that truth."
+
+[examples.event-study]
+say = "The code runs an event study for the first wave against the never-treated zones over weeks 43 to 59, with week 43 as the baseline. Each lead is a pre-trend, the treated zones' change from week 43 less the comparison zones' change. Each lag is the store's effect in that week against week 43. It prints each estimate with its interval, beside the simulator's true effect for that week, then the joint test that all eight leads are zero, and the means of the leads and lags. The figure draws the same estimates against the true effect, with the baseline marked."
+
+[examples.chosen-wave-leads]
+say = "The code picks the first wave on its orders trend in weeks 40 to 51, so the zones whose orders rose most steeply open first. It then adds a weekly trend to those zones from week 30, a trend the simulator plants on purpose. It runs the difference in differences and the event study on that wave, and prints each against the simulator's true average effect on the treated zones. It counts the leads whose intervals exclude zero, and prints the joint test that all eight leads are zero."
+
+[examples.cluster-by-zone]
+say = "The code computes the two by two estimate's standard error three ways: treating each zone-week as independent, clustering by zone with the statsmodels and pyfixest libraries, and resampling zones within each arm. For pyfixest it prints the default and the version that counts the zone fixed effects. It prints each standard error and each interval beside the same estimate, and states the method in one line."
+
+[[blocks]]
+section = "two-groups-and-two-periods"
+starts = "DiD = (treated after - treated before) - (control after - control before)"
+say = "The formula says that the difference in differences is the treated zones' change in orders less the comparison zones' change, with each change taken between the two periods."
+
+[[blocks]]
+section = "the-event-study"
+starts = "orders[i,t] = zone[i] + week[t] + sum over k other than -9 of beta[k] * (wave1[i] * [week t is event time k]) + error[i,t]"
+say = "The formula says that each zone-week's orders are a zone level, plus a week level, plus one coefficient per event time for the wave-1 zones, with week 43 left out, plus an error."
+
+[terms]
+"CR1" = "C R one"
+"CRV1" = "C R V one"
+"statsmodels" = "stats models"
+
+[words]

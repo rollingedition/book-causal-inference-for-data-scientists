@@ -1,0 +1,9 @@
+users (n): 20,000
+ATE, AIPW, nuisances fitted on the users they score, orders per user: 0.22
+ATE, AIPW, cross-fitted (5 folds), orders per user: 0.19
+difference, orders per user (3 decimals): 0.030
+true effect (simulator), ATE over all users, orders per user: 0.237
+outcome model among the others, R-squared on its own users, fitted in-sample: 0.751
+outcome model among the others, R-squared on those users, cross-fitted: 0.629
+in-sample fit beats the cross-fitted fit on its own users: yes
+propensity clipped to [0.01, 0.99]: applied to both versions

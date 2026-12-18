@@ -1,0 +1,14 @@
+schema = 1
+name = "dark-store-rollout"
+title = "A dark store rollout in three waves"
+question = "What did the first wave of dark stores do to zone-week orders, and what does two-way fixed effects say when effects grow with weeks since opening?"
+estimand = "ATT: average effect on orders per zone-week over treated zone-weeks (all waves), with event-time and by-wave truths"
+unit = "zone-week (48 zones x 78 weeks)"
+window = "weeks 0 to 77; waves open at weeks 52, 60, 68"
+treatment = "a dark store opens in a zone at its wave's week"
+outcome = "orders in the zone-week (count)"
+population = "48 zones; expected orders from the 120,000-user population at panel user scale 12 (second pass: zone noise about 1.2%)"
+assumed_graph = ["wave -> opening week", "opening -> orders", "zone random effects -> orders", "week -> orders (flat season)"]
+method = "Zone-week panel, expected orders from the users, Poisson counts with common random numbers. Estimators in chapters 8 and 9: 2 by 2 DiD, event study, TWFE, group-time, imputation (no library call here)."
+seeds = ["scenario/dark-store-rollout/orders", "scenario/dark-store-rollout/treated-harbour", "scenario/dark-store-rollout/wave", "world/zones/* (shared)", "world/users/* (shared)"]
+notes = "Second pass. 36 treated zones: all 12 Hill, all 20 North, and 4 of 16 Harbour (named draw); 12 per wave at weeks 52, 60, 68; the other 12 Harbour zones never open. Relative effect 0.12 x (1 - exp(-(k+1)/24)) (time constant 24 weeks; was 6). Design changes (second pass): more zones treated, so TWFE's already-treated controls carry 7.4% of its weight; longer effect ramp, so the effect keeps growing through the window. The world's zone trend is not used (imputation bias 12.7% with it; notes/probes/simulator-panels.md). TWFE misses the overall ATT by 21.0% noise-free and 22.5% realised."

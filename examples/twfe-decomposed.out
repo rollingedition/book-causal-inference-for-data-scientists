@@ -1,0 +1,22 @@
+1. treated against never, zones opening week 52, control never opened, share of TWFE weight: 25.9%
+1. treated against never, zones opening week 52, control never opened, estimate (orders per zone-week): 401.40
+2. treated against never, zones opening week 60, control never opened, share of TWFE weight: 20.7%
+2. treated against never, zones opening week 60, control never opened, estimate (orders per zone-week): 340.01
+3. treated against never, zones opening week 68, control never opened, share of TWFE weight: 13.0%
+3. treated against never, zones opening week 68, control never opened, estimate (orders per zone-week): 199.85
+4. earlier against later, zones opening week 52, control zones opening week 60, share of TWFE weight: 8.0%
+4. earlier against later, zones opening week 52, control zones opening week 60, estimate (orders per zone-week): 155.27
+5. earlier against later, zones opening week 52, control zones opening week 68, share of TWFE weight: 15.9%
+5. earlier against later, zones opening week 52, control zones opening week 68, estimate (orders per zone-week): 301.85
+6. earlier against later, zones opening week 60, control zones opening week 68, share of TWFE weight: 9.2%
+6. earlier against later, zones opening week 60, control zones opening week 68, estimate (orders per zone-week): 201.52
+7. later against already treated, zones opening week 60, control zones opening week 52, share of TWFE weight: 2.8%
+7. later against already treated, zones opening week 60, control zones opening week 52, estimate (orders per zone-week): -8.97
+8. later against already treated, zones opening week 68, control zones opening week 52, share of TWFE weight: 3.1%
+8. later against already treated, zones opening week 68, control zones opening week 52, estimate (orders per zone-week): -84.02
+9. later against already treated, zones opening week 68, control zones opening week 60, share of TWFE weight: 1.5%
+9. later against already treated, zones opening week 68, control zones opening week 60, estimate (orders per zone-week): -60.23
+sum of the weights: 1.000
+share of TWFE weight on already-treated controls: 7.4%
+true effect (simulator), ATT over treated zone-weeks (orders per zone-week): 355.57
+figure: figures/twfe-comparisons.svg

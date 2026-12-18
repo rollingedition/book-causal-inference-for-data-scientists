@@ -1,0 +1,10 @@
+n: 20,000
+total, regression's pass coefficient, fee not adjusted for (orders per user): 0.218 [0.146, 0.303]
+direct, regression's pass coefficient, fee adjusted for (orders per user): 0.055 [-0.237, 0.351]
+shift from adjusting for the fee (orders per user): -0.163
+non-holders who pay no fee: 32
+method: percentile bootstrap over users, B = 500, 95%; each line is a regression, not the ATT or the ATE
+true effect (simulator), ATT for buyers, orders per user: 0.245
+true fee channel share of the ATT (simulator): 0.353
+true direct share of the ATT (simulator): 0.647
+true direct part of the ATT (simulator), orders per user: 0.158

@@ -1,0 +1,11 @@
+zones treated in wave 1 (n): 12
+never-treated zones (n): 12
+treated, before, orders per zone-week: 8638.1
+treated, after, orders per zone-week: 8797.3
+control, before, orders per zone-week: 9404.3
+control, after, orders per zone-week: 9411.1
+treated change, after less before, orders per zone-week: 159.2
+control change, after less before, orders per zone-week: 6.8
+2 by 2 DiD, ATT for wave-1 zone-weeks, weeks 52 to 59, orders per zone-week: 152.41
+true effect (simulator), ATT for wave-1 zone-weeks, weeks 52 to 59, orders per zone-week: 173.095
+DiD minus the true ATT, relative to the true ATT: -12.0%

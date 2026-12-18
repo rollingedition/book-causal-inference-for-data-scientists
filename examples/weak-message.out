@@ -1,0 +1,10 @@
+n: 40,000
+first stage, share buying (messaged minus not): 1.0%
+first-stage F, homoskedastic, 1 instrument (by hand): 7.5
+first-stage statistic, linearmodels default covariance (chi2(1), not an F): 7.5
+ITT, orders per user (messaged minus not): 0.03
+2SLS, LATE (compliers), orders per user, by hand: 3.431 [-5.452, 14.750]
+interval method, 2SLS line: percentile bootstrap over users, B = 500
+OLS of orders on buying, HC1 (not the LATE or the ATE): 0.417 [0.294, 0.539]
+true effect (simulator), LATE (compliers), orders per user, n = 40,000: 0.277
+true effect (simulator), ATE, all users, orders per user, n = 40,000: 0.277

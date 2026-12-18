@@ -1,0 +1,28 @@
+# Chapter estimate-a-rollout-that-came-in-waves's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.twfe-against-truth]
+say = "The code fits two-way fixed effects to the clean rollout's zone-week orders, with zone and week effects and one indicator for treated zone-weeks. It gets the pooled coefficient twice, once from a library and once by hand, and prints both, with the standard error by zone from each. It prints the simulator's true average effect on the treated zone-weeks beside the coefficient, and the coefficient's relative distance from that truth."
+
+[examples.twfe-decomposed]
+say = "The code splits the pooled coefficient into its nine two-by-two comparisons, three for each kind of pairing among the three waves and the never-opened zones. For each it prints the share of the weight and the estimate, then the total weight on comparisons that use already-treated zones as controls. It draws each estimate against its share of the weight, with the true effect as a dashed line and the already-treated comparisons marked."
+
+[examples.twfe-weights-by-event-time]
+say = "The code takes the two-way fixed effects weights on the clean rollout's treated zone-weeks, and the simulator's expected outcomes. It sorts the treated zone-weeks into three bands of event time, the weeks since their cohort opened, and prints each band's share of the weight beside its share of the zone-weeks and its true effect. It counts the negative weights, then applies the weights to expected outcomes and prints the gap from the truth. It applies the same weights to an effect that depends only on event time, and then to one that depends only on cohort. Last, it splits the gap on expected outcomes into the three kinds of two-by-two comparison, each as a share of the gap and in orders per zone-week, measured against the average true effect over the treated zone-weeks."
+
+[examples.group-time-by-hand]
+say = "The code computes the effect for each opening cohort in each week after it opens, with the week before each opening as the base. It runs two kinds of control: the never-opened zones, and the zones of later cohorts that are still closed. It prints the cohort-time effects beside their truths, then averages them by event time and overall, and prints each average beside the true effect over the same cells, for each kind of control. Event time minus two is printed as a check on the period before any opening."
+
+[examples.imputation]
+say = "The code fits zone and week effects on the untreated zone-weeks only, imputes what each treated zone-week would have had without the store, and takes the difference as its effect. It averages those differences by event time and prints each one beside its truth and its count of zone-weeks. Then it computes the overall average by hand and prints it beside the library's estimate, pyfixest's did2s, and the truth."
+
+[examples.chosen-wave]
+say = "The code builds the rollout in which the first wave was picked for its steepest pre-period trend. It prints the two-by-two estimate for the first wave against that wave's truth. Then it prints the two-way fixed effects coefficient, the group-time overall averages with never-opened controls and with not-yet-treated controls, and the imputation overall average, each beside the true average effect on the treated zone-weeks. It also prints the two-way fixed effects and group-time results on the simulator's expected outcomes, each as its distance from the truth, with no draw in them. Every line is printed beside the simulator's truth, so the reader can see how far each sits from it."
+
+[terms]
+"arXiv 2503.13323" = "on archive"
+"did2s" = "did two S"
+
+[words]

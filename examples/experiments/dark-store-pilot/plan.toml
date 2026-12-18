@@ -1,0 +1,14 @@
+schema = 1
+name = "dark-store-pilot"
+title = "A dark store in one Harbour zone, with spillover to other Harbour zones"
+question = "What did the store in z-harbour-01 do to its zone's weekly orders after it opened, against a synthetic zone built from North and Hill?"
+estimand = "effect on zone-week orders in the pilot zone over its post weeks (40 to 51), in orders per zone-week"
+unit = "zone-week (48 zones x 52 weeks)"
+window = "weeks 0 to 51; the store opens at week 40"
+treatment = "a dark store opens in z-harbour-01 at week 40"
+outcome = "orders in the zone-week (count)"
+population = "48 zones; expected orders from the 120,000-user population at panel user scale 12 (second pass: zone noise about 1.2%)"
+assumed_graph = ["store -> pilot orders", "shared couriers -> other Harbour zones' orders", "zone random effects -> orders"]
+method = "Synthetic control on the pre-period (weeks 0 to 39): non-negative weights on the donor simplex, SLSQP from equal weights, donors North and Hill only; placebo ranks over the 33 units (pilot plus 32 donors) by post to pre RMSPE ratio."
+seeds = ["scenario/dark-store-pilot/orders", "world/zones/* (shared)", "world/users/* (shared)"]
+notes = "Second pass: panel user scale 12, so the pilot zone's own noise is about 1.2% a week (was 4%); the 2% pre-period target is now reachable. Pilot effect +8% on orders, ramped over 2 weeks (half in week 40). Spillover +3% on the other 15 Harbour zones from week 40 via shared couriers (plan 2.3 had 2%: raised so the Harbour-pool bias clears 1 pp in expectation; second pass: the gap in relative effect is 1.48 pp noise-free and 1.44 pp realised). Donor pool excludes Harbour. Common random numbers: one uniform per zone-week in both worlds, through scipy's Poisson ppf. The world trend is not used in panels (see notes/probes/simulator-panels.md)."

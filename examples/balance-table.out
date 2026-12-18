@@ -1,0 +1,15 @@
+standardised mean difference: before | after ATT weights | after ATE weights:
+  city Harbour: -0.057 | 0.012 | -0.002
+  city Hill: 0.078 | -0.003 | -0.005
+  log basket: 0.420 | 0.012 | -0.013
+  new: -0.319 | 0.001 | -0.002
+  office: 0.018 | 0.013 | -0.003
+  platform Android: -0.080 | 0.002 | -0.019
+  platform web: -0.154 | 0.007 | 0.007
+  pre-period orders: 0.174 | -0.016 | 0.004
+zones: 48
+log basket, standardised difference before weighting: 0.420
+largest absolute difference over zone indicators, before weighting: 0.254
+largest absolute difference over zone indicators, after ATT weights: 0.018
+largest absolute difference over zone indicators, after ATE weights: 0.069
+covariates and zone indicators with an absolute difference under 0.1, after ATT weights: 56 of 56

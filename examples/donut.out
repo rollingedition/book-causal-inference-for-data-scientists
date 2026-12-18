@@ -1,0 +1,8 @@
+users dropped inside the donut, 150 cents each side (n): 3,356
+true effect (simulator), effect at the line, in percentage points: 6.0%
+users within 400 cents of the line, no donut (n): 6,257
+no donut effect at the line, bandwidth 400 cents, in percentage points: 10.3% [5.1%, 15.6%]
+users within 400 cents of the line, donut (n): 2,901
+donut effect at the line, bandwidth 400 cents, in percentage points: 11.3% [-4.5%, 27.1%]
+expected no donut effect at the line (simulator), bandwidth 400 cents, in percentage points: 11.8%
+expected donut effect at the line (simulator), bandwidth 400 cents, in percentage points: 6.0%

@@ -1,0 +1,896 @@
+context = "causal-inference"
+
+[[concepts]]
+id = "estimand"
+term = "estimand"
+aliases = []
+definition = "An estimand is the quantity a question is about, named before any data is read."
+section = "the-naive-difference"
+example = "adjust-for-history"
+
+[[concepts]]
+id = "average-treatment-effect-on-the-treated"
+term = "average treatment effect on the treated"
+aliases = ["ATT"]
+definition = "the mean, over the buyers, of the difference between each buyer's two potential outcomes"
+section = "the-naive-difference"
+example = "adjust-for-history"
+
+[concepts.relations]
+broader = ["estimand"]
+
+[[concepts]]
+id = "average-treatment-effect"
+term = "average treatment effect"
+aliases = ["ATE"]
+definition = "The average treatment effect (ATE) is the mean, over every user in the logs, of the difference between each user's two potential outcomes."
+section = "the-naive-difference"
+example = "adjust-for-history"
+
+[concepts.relations]
+broader = ["estimand"]
+
+[[concepts]]
+id = "confounder"
+term = "confounder"
+aliases = []
+definition = "A confounder is a variable that affects both who gets the treatment and the outcome."
+section = "the-gap-before-the-pass"
+example = "adjust-for-history"
+
+[concepts.relations]
+contrasts-with = ["collider", "mediator"]
+
+[[concepts]]
+id = "regression-adjustment"
+term = "regression adjustment"
+aliases = []
+definition = "A regression adjustment is a regression of the outcome on the treatment and on covariates measured before it, so the coefficient on the treatment compares buyers and others as if they shared those covariates, through the fitted line."
+section = "one-adjustment-for-history"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/experimentation/regression-adjustment"]
+
+[[concepts]]
+id = "counterfactual"
+term = "counterfactual"
+aliases = []
+definition = "A counterfactual is an outcome under a treatment that the unit did not receive."
+section = "what-the-potential-outcomes-are"
+
+[[concepts]]
+id = "consistency"
+term = "consistency"
+aliases = []
+definition = "Consistency says that the outcome a user has is the outcome that user would have had under the treatment they actually received."
+section = "the-assumptions-behind-an-estimate"
+
+[[concepts]]
+id = "sutva"
+term = "SUTVA"
+aliases = ["stable-unit-treatment-value assumption"]
+definition = "SUTVA, the stable-unit-treatment-value assumption, holds when each unit's outcome depends only on its own treatment, and each treatment has one version."
+section = "the-assumptions-behind-an-estimate"
+
+[[concepts]]
+id = "exchangeability-given-covariates"
+term = "exchangeability given covariates"
+aliases = ["conditional exchangeability"]
+definition = "Exchangeability given covariates says that, among users who share the covariates, buyers and non-buyers have the same distribution of potential outcomes."
+section = "the-assumptions-behind-an-estimate"
+
+[[concepts]]
+id = "positivity"
+term = "positivity"
+aliases = []
+definition = "Positivity holds when every kind of unit has some chance of each treatment."
+section = "the-assumptions-behind-an-estimate"
+example = "overlap"
+
+[concepts.relations]
+measured-from = ["overlap"]
+
+[[concepts]]
+id = "causal-graph"
+term = "causal graph"
+aliases = []
+definition = "A causal graph draws each variable as a node and each direct cause as an arrow."
+section = "confounders-colliders-and-mediators"
+
+[[concepts]]
+id = "path"
+term = "path"
+aliases = []
+definition = "A path between two variables is a chain of arrows that connects them, read in either direction."
+section = "confounders-colliders-and-mediators"
+
+[concepts.relations]
+prerequisite-of = ["d-separation"]
+
+[[concepts]]
+id = "descendant"
+term = "descendant"
+aliases = ["descendants"]
+definition = "A variable's descendants are the variables you reach by following arrows forward from it."
+section = "confounders-colliders-and-mediators"
+
+[concepts.relations]
+prerequisite-of = ["backdoor-criterion"]
+
+[[concepts]]
+id = "mediator"
+term = "mediator"
+aliases = []
+definition = "A mediator is a variable on a directed path from the treatment to the outcome; adjusting for it takes away the part of the treatment's effect that runs through it."
+section = "confounders-colliders-and-mediators"
+
+[[concepts]]
+id = "collider"
+term = "collider"
+aliases = []
+definition = "A collider is a variable on a path where two arrowheads meet."
+section = "confounders-colliders-and-mediators"
+example = "collider-bias"
+
+[concepts.relations]
+prerequisite-of = ["d-separation"]
+
+[[concepts]]
+id = "d-separation"
+term = "d-separation"
+aliases = ["d-separated"]
+definition = "Two variables are d-separated given a set when the set blocks every path between them."
+section = "paths-and-d-separation"
+example = "d-separation-by-hand"
+
+[concepts.relations]
+prerequisite-of = ["backdoor-criterion"]
+
+[[concepts]]
+id = "backdoor-criterion"
+term = "backdoor criterion"
+aliases = []
+definition = "A set of variables meets the criterion when it blocks every path from the treatment to the outcome that starts with an arrow into the treatment, and holds no descendant of the treatment."
+section = "the-backdoor-criterion"
+example = "adjustment-sets"
+
+[[concepts]]
+id = "causal-discovery"
+term = "causal discovery"
+aliases = []
+definition = "Causal discovery learns a graph from data, rather than drawing one from knowledge of the app."
+section = "why-discovery-is-not-here"
+
+[concepts.relations]
+contrasts-with = ["causal-graph"]
+
+[[concepts]]
+id = "propensity-score"
+term = "propensity score"
+aliases = []
+definition = "A user's propensity score is the probability that the user buys the pass, given the covariates."
+section = "the-choice-model-by-hand"
+example = "propensity-by-hand"
+
+[[concepts]]
+id = "overlap"
+term = "overlap"
+aliases = []
+definition = "Overlap is the range of scores where buyers and other users both occur."
+section = "overlap-and-trimming"
+example = "overlap"
+
+[concepts.relations]
+computed-from = ["propensity-score"]
+
+[[concepts]]
+id = "standardised-mean-difference"
+term = "standardised mean difference"
+aliases = ["SMD"]
+definition = "the weighted difference of the two groups' means, divided by the pooled standard deviation of the covariate without weights"
+section = "balance-before-and-after"
+example = "balance-table"
+
+[[concepts]]
+id = "atc"
+term = "ATC"
+aliases = ["average effect on the untreated"]
+definition = "the average effect on the untreated, who are the non-buyers"
+section = "check-the-estimates-with-dowhy"
+
+[concepts.relations]
+broader = ["estimand"]
+
+[[concepts]]
+id = "nearest-neighbour-matching"
+term = "nearest-neighbour matching"
+aliases = ["matching"]
+definition = "Nearest-neighbour matching pairs each buyer with the non-buyer whose score is closest."
+section = "matching-for-the-att"
+example = "match-for-att"
+
+[[concepts]]
+id = "inverse-probability-weighting"
+term = "inverse probability weighting"
+aliases = ["IPW"]
+definition = "Inverse probability weighting (IPW) gives each user a weight from the probability of the choice the user made."
+section = "weights-for-the-ate"
+example = "weight-for-ate"
+
+[concepts.relations]
+computed-from = ["propensity-score"]
+
+[[concepts]]
+id = "g-computation"
+term = "g-computation"
+aliases = []
+definition = "g-computation estimates an effect by predicting each user's outcome under each treatment, then averaging the difference over the users that the estimand is about."
+section = "g-computation-by-hand"
+example = "g-computation"
+
+[concepts.relations]
+computed-from = ["nuisance-model"]
+
+[[concepts]]
+id = "nuisance-model"
+term = "nuisance model"
+aliases = []
+definition = "A nuisance model is a fitted model that an estimate needs but that is not itself the target."
+section = "doubly-robust-by-hand"
+
+[[concepts]]
+id = "augmented-inverse-probability-weighting"
+term = "augmented inverse probability weighting"
+aliases = ["AIPW"]
+definition = "For one user, take the outcome model's predicted orders with the pass minus its predicted orders without it, then add the user's residual from the outcome model of the user's own arm, divided by the probability of the arm that the user was in, with the sign that matches that arm."
+section = "doubly-robust-by-hand"
+example = "aipw-one-model-wrong"
+
+[concepts.relations]
+broader = ["doubly-robust-estimator"]
+
+[[concepts]]
+id = "doubly-robust-estimator"
+term = "doubly robust estimator"
+aliases = []
+definition = "An estimator that stays consistent when either of its nuisance models is right is a doubly robust estimator, provided the identifying assumptions hold and the propensity stays away from 0 and 1 (positivity and overlap)."
+section = "doubly-robust-by-hand"
+
+[[concepts]]
+id = "cross-fitting"
+term = "cross-fitting"
+aliases = []
+definition = "It splits the users into folds, fits the nuisance models on all folds but one, and predicts the fold left out."
+section = "why-fitting-and-estimating-on-the-same-users-biases"
+example = "cross-fitting-matters"
+
+[concepts.relations]
+part-of = ["double-machine-learning"]
+
+[[concepts]]
+id = "double-machine-learning"
+term = "double machine learning"
+aliases = ["DML"]
+definition = "Double machine learning (DML) is cross-fitted estimation built on an orthogonal score: a score whose expected value does not move to first order when the nuisance predictions are slightly wrong."
+section = "double-machine-learning"
+example = "dml-by-hand"
+
+[[concepts]]
+id = "orthogonal-score"
+term = "orthogonal score"
+aliases = []
+definition = "a score whose expected value does not move to first order when the nuisance predictions are slightly wrong"
+section = "double-machine-learning"
+
+[concepts.relations]
+part-of = ["double-machine-learning"]
+
+[[concepts]]
+id = "partially-linear-model"
+term = "partially linear model"
+aliases = []
+definition = "The outcome is a linear function of the treatment, with coefficient θ, plus an unknown function g of the covariates."
+section = "double-machine-learning"
+
+[[concepts]]
+id = "interactive-model"
+term = "interactive model"
+aliases = []
+definition = "which models the outcome separately for each arm"
+section = "double-machine-learning"
+example = "interactive-ate-from-doubleml"
+
+[[concepts]]
+id = "intention-to-treat-effect"
+term = "intention-to-treat effect"
+aliases = ["ITT"]
+definition = "The intention-to-treat effect (ITT) is the difference in mean outcome between everyone assigned to the offer and everyone not assigned, whether or not they took it up."
+section = "hold-the-methods-to-a-randomised-benchmark"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/experimentation/intent-to-treat-estimate"]
+
+[[concepts]]
+id = "take-up"
+term = "take-up"
+aliases = []
+definition = "Take-up is the share of the users offered the treatment who take it."
+section = "hold-the-methods-to-a-randomised-benchmark"
+
+[[concepts]]
+id = "one-sided-non-compliance"
+term = "one-sided non-compliance"
+aliases = []
+definition = "users not offered the treatment cannot take it, so the only users who can take the treatment are the offered ones."
+section = "hold-the-methods-to-a-randomised-benchmark"
+
+[[concepts]]
+id = "conditional-average-treatment-effect"
+term = "conditional average treatment effect"
+aliases = ["CATE"]
+definition = "The CATE is the average treatment effect among units that share given covariates."
+section = "why-one-average-hides-who-gains"
+
+[concepts.relations]
+broader = ["estimand"]
+
+[[concepts]]
+id = "meta-learner"
+term = "meta-learner"
+aliases = []
+definition = "A meta-learner builds a CATE estimate out of ordinary prediction models."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[[concepts]]
+id = "s-learner"
+term = "S-learner"
+aliases = []
+definition = "The S-learner fits one model to all users with the pass as an ordinary feature, and reads each user's effect as the difference in predictions with the pass switched."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[concepts.relations]
+broader = ["meta-learner"]
+
+[[concepts]]
+id = "t-learner"
+term = "T-learner"
+aliases = []
+definition = "The T-learner fits one model for the buyers and another for the others, and takes their difference."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[concepts.relations]
+broader = ["meta-learner"]
+
+[[concepts]]
+id = "x-learner"
+term = "X-learner"
+aliases = []
+definition = "The X-learner imputes each user's effect from the other arm's model, fits a model to those imputed effects in each arm, and combines the two."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[concepts.relations]
+broader = ["meta-learner"]
+
+[[concepts]]
+id = "r-learner"
+term = "R-learner"
+aliases = []
+definition = "The R-learner works with residuals, in two steps from Nie and Wager (2021): the first predicts the outcome and the pass choice, as chapter 3 did for the choice, and the second fits the effect to what those predictions leave over."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[concepts.relations]
+broader = ["meta-learner"]
+
+[[concepts]]
+id = "dr-learner"
+term = "DR-learner"
+aliases = []
+definition = "The DR-learner is a two-stage doubly robust estimator."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[concepts.relations]
+broader = ["meta-learner"]
+
+[[concepts]]
+id = "error-per-user"
+term = "error per user"
+aliases = []
+definition = "The error per user is the root mean squared error between a learner's estimate and the simulator's true effect, averaged over users."
+section = "meta-learners-by-hand"
+example = "five-learners"
+
+[[concepts]]
+id = "causal-forest"
+term = "causal forest"
+aliases = []
+definition = "A causal forest grows many trees, each of which splits users into groups by covariates, and averages their effects."
+section = "causal-forests"
+example = "causal-forest"
+
+[[concepts]]
+id = "uplift"
+term = "uplift"
+aliases = []
+definition = "A unit's uplift is the change in its outcome that the treatment causes, used to rank whom to treat."
+section = "uplift-on-the-discount-offer"
+
+[[concepts]]
+id = "qini-curve"
+term = "Qini curve"
+aliases = []
+definition = "A Qini curve plots the orders gained against the share of test users offered."
+section = "uplift-on-the-discount-offer"
+example = "qini-by-hand"
+
+[concepts.relations]
+computed-from = ["uplift"]
+
+[[concepts]]
+id = "qini-area"
+term = "Qini area"
+aliases = []
+definition = "The Qini area is the area under that curve, measured against offering in a random order."
+section = "uplift-on-the-discount-offer"
+example = "qini-by-hand"
+
+[concepts.relations]
+computed-from = ["qini-curve"]
+
+[[concepts]]
+id = "gain-at-the-budget"
+term = "gain at the budget"
+aliases = []
+definition = "the budget times the difference in mean orders between the offered and held-out users among the users it picks"
+section = "offering-to-twenty-percent"
+example = "offer-budget"
+
+[concepts.relations]
+computed-from = ["qini-curve"]
+
+[[concepts]]
+id = "refuter"
+term = "refuter"
+aliases = []
+definition = "A refuter reruns an estimate with one thing changed and reports the new value."
+section = "refuters-and-what-they-miss"
+example = "refuters"
+
+[[concepts]]
+id = "negative-control-outcome"
+term = "negative control outcome"
+aliases = ["negative control"]
+definition = "A negative control outcome is an outcome that the treatment cannot cause, but that shares, as nearly as possible, the main outcome's common causes with the treatment."
+section = "negative-controls"
+
+[[concepts]]
+id = "robustness-value"
+term = "robustness value"
+aliases = []
+definition = "the minimum strength of association that unobserved confounding would need to have, with both the treatment and the outcome, to change the research conclusions"
+section = "bound-the-bias-from-what-was-not-logged"
+
+[[concepts]]
+id = "sensitivity-bound"
+term = "sensitivity bound"
+aliases = []
+definition = "The bound is the interval the partially linear estimate could move across if a confounder of the stated strength were present, with a confidence interval around that."
+section = "bound-the-bias-from-what-was-not-logged"
+applies_to = ["doubleml"]
+
+[[concepts]]
+id = "e-value"
+term = "E-value"
+aliases = []
+definition = "It is the minimum strength of association, on the risk ratio scale, that unmeasured confounders would need with both the treatment and the outcome to fully explain away a treatment-outcome association, conditional on the measured covariates."
+section = "bound-the-bias-from-what-was-not-logged"
+
+[[concepts]]
+id = "instrument"
+term = "instrument"
+aliases = []
+definition = "An instrument is a variable, assigned independently of the users, that moves whether a user buys the pass and reaches the orders only through that purchase."
+section = "compliers-always-takers-and-never-takers"
+
+[[concepts]]
+id = "first-stage"
+term = "first stage"
+aliases = []
+definition = "the difference in the share buying, messaged minus not"
+section = "wald-and-the-late"
+
+[[concepts]]
+id = "exclusion-restriction"
+term = "exclusion restriction"
+aliases = ["exclusion"]
+definition = "The exclusion restriction (exclusion, for short) holds when the instrument affects the outcome only through the treatment."
+section = "compliers-always-takers-and-never-takers"
+example = "exclusion-broken"
+
+[concepts.relations]
+prerequisite-of = ["late"]
+
+[[concepts]]
+id = "monotonicity"
+term = "monotonicity"
+aliases = []
+definition = "And no user may buy the pass only because they were left out, which is monotonicity."
+section = "compliers-always-takers-and-never-takers"
+
+[concepts.relations]
+prerequisite-of = ["late"]
+
+[[concepts]]
+id = "complier"
+term = "complier"
+aliases = []
+definition = "A complier buys if messaged and not otherwise."
+section = "compliers-always-takers-and-never-takers"
+example = "who-complies"
+
+[concepts.relations]
+contrasts-with = ["always-taker", "never-taker", "defier"]
+
+[[concepts]]
+id = "always-taker"
+term = "always-taker"
+aliases = []
+definition = "An always-taker buys either way."
+section = "compliers-always-takers-and-never-takers"
+
+[[concepts]]
+id = "never-taker"
+term = "never-taker"
+aliases = []
+definition = "A never-taker does not buy either way."
+section = "compliers-always-takers-and-never-takers"
+
+[[concepts]]
+id = "defier"
+term = "defier"
+aliases = []
+definition = "A defier buys only if left out, so it does not buy if messaged, and monotonicity rules defiers out."
+section = "compliers-always-takers-and-never-takers"
+
+[[concepts]]
+id = "wald-ratio"
+term = "Wald ratio"
+aliases = []
+definition = "Dividing one by the other gives the Wald ratio."
+section = "wald-and-the-late"
+formula = "Wald ratio = (mean orders, messaged minus not) / (share buying, messaged minus not)"
+example = "wald-by-hand"
+
+[concepts.relations]
+computed-from = ["intention-to-treat-effect", "first-stage"]
+
+[[concepts]]
+id = "late"
+term = "LATE"
+aliases = ["local average treatment effect"]
+definition = "the average, over compliers, of how much buying the pass changes their orders"
+section = "wald-and-the-late"
+example = "wald-by-hand"
+
+[concepts.relations]
+broader = ["estimand"]
+
+[[concepts]]
+id = "two-stage-least-squares"
+term = "two-stage least squares"
+aliases = ["2SLS"]
+definition = "Two-stage least squares (2SLS) does the Wald calculation with regression."
+section = "two-stage-least-squares"
+example = "two-stage-by-hand"
+
+[concepts.relations]
+computed-from = ["first-stage"]
+
+[[concepts]]
+id = "weak-instrument"
+term = "weak instrument"
+aliases = []
+definition = "A weak instrument moves buying so little that the ratio divides a small and noisy number by another small number."
+section = "weak-instruments"
+example = "weak-message"
+
+[[concepts]]
+id = "difference-in-differences"
+term = "difference in differences"
+aliases = ["DiD", "2 by 2"]
+definition = "the change in the treated zones' orders, less the change in the comparison zones' orders"
+section = "two-groups-and-two-periods"
+example = "two-by-two"
+
+[[concepts]]
+id = "parallel-trends"
+term = "parallel trends"
+aliases = []
+definition = "Without the store, the treated zones' orders would have moved by the same amount as the comparison zones' orders"
+section = "two-groups-and-two-periods"
+
+[concepts.relations]
+prerequisite-of = ["difference-in-differences"]
+
+[[concepts]]
+id = "no-anticipation"
+term = "no anticipation"
+aliases = []
+definition = "no zone's orders moved before its store opened"
+section = "two-groups-and-two-periods"
+
+[concepts.relations]
+prerequisite-of = ["difference-in-differences"]
+
+[[concepts]]
+id = "event-study"
+term = "event study"
+aliases = []
+definition = "An event study repeats the 2 by 2 for each week relative to the opening, against the same comparison zones."
+section = "the-event-study"
+example = "event-study"
+
+[concepts.relations]
+computed-from = ["difference-in-differences"]
+
+[[concepts]]
+id = "leads"
+term = "leads"
+aliases = []
+definition = "The leads are the event times before the opening."
+section = "the-event-study"
+
+[concepts.relations]
+part-of = ["event-study"]
+
+[[concepts]]
+id = "pre-trend"
+term = "pre-trend"
+aliases = []
+definition = "Each lead is a pre-trend: how far the treated zones' orders moved from week 43 to that week, less how far the comparison zones' orders moved."
+section = "the-event-study"
+
+[[concepts]]
+id = "lags"
+term = "lags"
+aliases = []
+definition = "The lags are event time 0 and the event times after it."
+section = "the-event-study"
+
+[concepts.relations]
+part-of = ["event-study"]
+
+[[concepts]]
+id = "cluster-robust-standard-error"
+term = "cluster-robust standard error"
+aliases = []
+definition = "The cluster-robust standard error treats each zone as one unit of noise, because the store is assigned to whole zones."
+section = "standard-errors-by-zone"
+example = "cluster-by-zone"
+
+[[concepts]]
+id = "staggered-adoption"
+term = "staggered adoption"
+aliases = []
+definition = "Zones that open in different weeks make a staggered adoption design."
+section = "staggered-adoption-and-two-way-fixed-effects"
+
+[[concepts]]
+id = "cohort"
+term = "cohort"
+aliases = []
+definition = "A cohort is the set of zones that open in the same week."
+section = "staggered-adoption-and-two-way-fixed-effects"
+
+[concepts.relations]
+part-of = ["staggered-adoption"]
+
+[[concepts]]
+id = "two-way-fixed-effects"
+term = "two-way fixed effects"
+aliases = ["TWFE"]
+definition = "orders on zone effects, week effects and an indicator that is 1 for a zone-week from its opening week on"
+section = "staggered-adoption-and-two-way-fixed-effects"
+example = "twfe-against-truth"
+
+[concepts.relations]
+contrasts-with = ["group-time-effect"]
+
+[[concepts]]
+id = "forbidden-comparison"
+term = "forbidden comparison"
+aliases = []
+definition = "a 2 by 2 whose control group is already treated in both windows"
+section = "the-comparisons-inside-twfe"
+example = "twfe-decomposed"
+
+[concepts.relations]
+part-of = ["two-way-fixed-effects"]
+
+[[concepts]]
+id = "group-time-effect"
+term = "group-time effect"
+aliases = ["ATT(g, t)"]
+definition = "A group-time effect, written ATT(g, t), is the ATT for cohort g in week t: the mean, over cohort g's zones, of the orders that they placed in week t less the orders that they would have placed without the store."
+section = "group-time-effects-by-hand"
+example = "group-time-by-hand"
+
+[[concepts]]
+id = "not-yet-treated-zones"
+term = "not-yet-treated zones"
+aliases = []
+definition = "zones of later cohorts that are still closed in week t"
+section = "group-time-effects-by-hand"
+
+[[concepts]]
+id = "synthetic-control"
+term = "synthetic control"
+aliases = []
+definition = "A synthetic control is a weighted average of untreated units, with non-negative weights summing to one, chosen to track the treated unit before treatment."
+section = "why-an-average-of-donors-fails"
+example = "synthetic-by-hand"
+
+[[concepts]]
+id = "donor-pool"
+term = "donor pool"
+aliases = []
+definition = "The untreated units it draws on are the donor pool."
+section = "why-an-average-of-donors-fails"
+
+[concepts.relations]
+part-of = ["synthetic-control"]
+
+[[concepts]]
+id = "synthetic-control-gap"
+term = "synthetic control gap"
+aliases = []
+definition = "the gap is the pilot's orders less its synthetic control's orders after the store opens"
+section = "why-an-average-of-donors-fails"
+
+[concepts.relations]
+computed-from = ["synthetic-control"]
+
+[[concepts]]
+id = "placebo-test"
+term = "placebo test"
+aliases = []
+definition = "It treats each donor in turn as if it had opened in week 40, builds that donor's synthetic control from the other units, and divides the donor's post-period RMSPE by its pre-period RMSPE."
+section = "placebo-zones-and-rank"
+example = "placebo-ranks"
+
+[concepts.relations]
+computed-from = ["synthetic-control"]
+
+[[concepts]]
+id = "regression-discontinuity"
+term = "regression discontinuity"
+aliases = ["RD"]
+definition = "an estimate of the effect at a threshold of a running variable, from the units on either side of it"
+section = "read-the-effect-at-a-threshold"
+example = "rd-by-hand"
+
+[[concepts]]
+id = "effect-at-the-line"
+term = "effect at the line"
+aliases = []
+definition = "how much free delivery changes the share of users who return, for baskets at the line, in the free-delivery scenario only"
+section = "read-the-effect-at-a-threshold"
+
+[[concepts]]
+id = "sharp-regression-discontinuity"
+term = "sharp regression discontinuity"
+aliases = ["sharp"]
+definition = "every user at or above it gets free delivery, and no user under it does"
+section = "a-sharp-line-at-4000-cents"
+
+[concepts.relations]
+broader = ["regression-discontinuity"]
+
+[[concepts]]
+id = "bandwidth"
+term = "bandwidth"
+aliases = []
+definition = "a distance in cents on each side"
+section = "a-sharp-line-at-4000-cents"
+
+[concepts.relations]
+part-of = ["regression-discontinuity"]
+
+[[concepts]]
+id = "local-linear-fit"
+term = "local linear fit"
+aliases = []
+definition = "local, because only the users inside the bandwidth count, and linear, because the fit is a line"
+section = "a-sharp-line-at-4000-cents"
+example = "rd-by-hand"
+
+[concepts.relations]
+part-of = ["regression-discontinuity"]
+
+[[concepts]]
+id = "bias-correction"
+term = "bias correction"
+aliases = []
+definition = "A bias correction subtracts an estimate of the bias from the conventional estimate."
+section = "bias-corrected-estimate"
+example = "rd-bias-corrected"
+
+[[concepts]]
+id = "pilot-fit"
+term = "pilot fit"
+aliases = []
+definition = "a quadratic, one order higher than the straight line, fitted on each side with its own bandwidth"
+section = "bias-corrected-estimate"
+example = "rd-bias-corrected"
+
+[concepts.relations]
+part-of = ["bias-correction"]
+
+[[concepts]]
+id = "buncher"
+term = "buncher"
+aliases = ["bunchers"]
+definition = "Users who top up to reach the line are the book's bunchers, and their top-ups leave fewer baskets under the line and more over it."
+section = "bunching-at-the-line"
+example = "bunching"
+
+[[concepts]]
+id = "density-test"
+term = "density test"
+aliases = []
+definition = "The density test looks for that pile-up as a jump in the density of the running variable at the line."
+section = "bunching-at-the-line"
+example = "bunching"
+
+[[concepts]]
+id = "donut-design"
+term = "donut design"
+aliases = ["donut"]
+definition = "It excludes the units near the cutoff, repeats the estimation on the rest, and uses the result as a sensitivity check even when no manipulation is suspected"
+section = "the-donut-design"
+example = "donut"
+
+[[concepts]]
+id = "open-path"
+term = "open path"
+aliases = ["blocked path"]
+definition = "A path is open when it can carry association from one end to the other, and blocked when it cannot."
+section = "paths-and-d-separation"
+
+[concepts.relations]
+prerequisite-of = ["d-separation"]
+
+[[concepts]]
+id = "blocking"
+term = "blocking"
+aliases = []
+definition = "A set of variables blocks a path if it contains a non-collider on the path, or if the path contains a collider that is outside the set and has no descendant in it."
+section = "paths-and-d-separation"
+
+[concepts.relations]
+prerequisite-of = ["d-separation", "backdoor-criterion"]
+
+[[concepts]]
+id = "front-door-criterion"
+term = "front-door criterion"
+aliases = []
+definition = "When the confounders can't be measured, but the treatment acts only through a variable that can, the effect can be pieced together in two steps: the treatment's effect on that variable, and that variable's effect on the outcome."
+section = "the-front-door-criterion"
+
+[concepts.relations]
+contrasts-with = ["backdoor-criterion"]
+
+[[concepts]]
+id = "imputation-estimator"
+term = "imputation estimator"
+aliases = []
+definition = "impute what each treated zone-week would have had without the store, take the difference as that zone-week's effect, and form a weighted sum of those effects"
+section = "imputation-estimator"
+
+[concepts.relations]
+contrasts-with = ["two-way-fixed-effects"]

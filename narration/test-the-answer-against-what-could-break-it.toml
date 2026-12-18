@@ -1,0 +1,45 @@
+# Chapter test-the-answer-against-what-could-break-it's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.hidden-confounder]
+say = "The code runs each estimator from chapters 1 to 4 on the same users, in two worlds: the clean world, and the hidden-household world, where a household that the logs do not record moves both buying and later orders. It prints each estimate beside that world's true ATT from the simulator, with each estimate's bias, and draws the figure that shows them."
+
+[examples.refuters]
+say = "The code runs DoWhy's three refuters on the linear regression's pass coefficient, in both worlds: a placebo treatment, a random common cause and a data subset of 80 percent of users. Each prints its new coefficient beside the simulator's true ATE, which is a reference for a different estimand. It also repeats the placebo refuter with the same seed and prints whether the result matches."
+
+[examples.robustness-value]
+say = "The code runs DoubleML's sensitivity analysis on its partially linear estimate, in both worlds, at DoubleML's default confounder strengths and a correlation of one. It prints the bound, its confidence interval and DoubleML's own robustness value, which is named for DoubleML's rule and is not Cinelli and Hazlett's value. It also prints the estimate's weighted target, which the bound is read against, with the ATE as a reference for a different estimand."
+
+[examples.causal-readout]
+say = "The code writes the causal readout for the clean world: the main estimate, which is chapter 4's AIPW ATE, with its bootstrap interval; the three refuters on the pass coefficient; the partially linear estimate with DoubleML's bound, its interval and its weighted target; and the simulator's true ATE. Each line names its world and its estimate."
+
+[examples.causal-readout-hidden]
+say = "The code writes the same readout for the hidden-household world, with the same labels: the AIPW ATE and its bootstrap interval, the refuters on the pass coefficient, the partially linear estimate with its bound and weighted target, and the simulator's true ATE. Each line names its world and its estimate."
+
+[[tables]]
+section = "a-household-nobody-logged"
+starts = "| Estimator | Clean world |"
+say = "Each adjusted estimator's ATT estimate in the clean world and in the hidden-household world, with the naive difference and the simulator's true ATT. Only point estimates are printed."
+
+[[tables]]
+section = "refuters-and-what-they-miss"
+starts = "| Check | Clean world |"
+say = "Each refuter's new coefficient in both worlds, beside the pass coefficient and the simulator's true ATE, which is a reference for a different estimand. The placebo goes to about zero, and the other two stay near the coefficient."
+
+[[tables]]
+section = "the-causal-readout"
+starts = "| Line (ATE, orders per user) |"
+say = "The main estimate, which is the AIPW ATE, its 95 percent interval and the simulator's true ATE for both worlds. The clean world's interval contains the truth, and the hidden world's does not."
+
+[terms]
+"RVa" = "R V a"
+"np.random.RandomState(0)" = "a random generator seeded with zero"
+"EValue" = "E value"
+"VanderWeele" = "Van der Weele"
+"DoWhy" = "Do Why"
+"DoubleML" = "Double M L"
+"RandomState" = "Random State"
+
+[words]

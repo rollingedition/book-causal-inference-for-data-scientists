@@ -1,0 +1,13 @@
+outside users (n): 60,000
+test users offered (n): 30,000
+naive difference, redeemers minus outside users (not an ATT), orders per user: -0.003
+ATT among redeemers, regression, orders per user: 0.19
+ATT among redeemers, IPW, orders per user: 0.15
+ATT among redeemers, AIPW (cross-fitted), orders per user: 0.15 [0.10, 0.19]
+take-up among offered test users: 31.0%
+randomised benchmark, ITT over take-up (ATT among redeemers), orders per user: 0.25 [0.04, 0.43]
+benchmark interval width over AIPW interval width: 4.3
+true effect (simulator), ATT among redeemers, orders per user: 0.153
+true effect (simulator), ITT of the offer over all offered users, orders per user: 0.049
+interval method: 95% percentile bootstrap over users, B = 500; AIPW resamples cross-fitted scores; the benchmark resamples test users
+benchmark assumptions: one-sided (no one redeems without an offer); the offer acts on orders only through redeeming

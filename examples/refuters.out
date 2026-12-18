@@ -1,0 +1,12 @@
+clean world, linear regression, pass coefficient, estimate: 0.211
+clean world, true ATE (simulator), for reference, not this coefficient's target: 0.237
+clean world, placebo treatment (permuted), new coefficient: -0.006
+clean world, random common cause, new coefficient: 0.211
+clean world, data subset (80 percent), new coefficient: 0.214
+clean world, placebo refuter repeated with the same seed, same result: yes
+hidden-household world, linear regression, pass coefficient, estimate: 0.788
+hidden-household world, true ATE (simulator), for reference, not this coefficient's target: 0.305
+hidden-household world, placebo treatment (permuted), new coefficient: -0.004
+hidden-household world, random common cause, new coefficient: 0.787
+hidden-household world, data subset (80 percent), new coefficient: 0.797
+hidden-household world, placebo refuter repeated with the same seed, same result: yes

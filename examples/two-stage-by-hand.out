@@ -1,0 +1,8 @@
+n: 40,000
+2SLS, intercept only, LATE (compliers), orders per user, by hand = IV2SLS = Wald: 0.332 [0.031, 0.632]
+2SLS, with pre-period orders as a control, LATE (compliers), orders per user, by hand = IV2SLS: 0.320 [0.146, 0.494]
+interval method, both 2SLS lines: normal approximation, 1.96 x SE, homoskedastic
+first-stage F, homoskedastic, 1 instrument (by hand = IV2SLS diagnostics): 3944.2
+first-stage F, linearmodels f.dist: F(1,39998)
+true effect (simulator), LATE (compliers), orders per user, n = 40,000: 0.316
+true effect (simulator), ATE, all users, orders per user, n = 40,000: 0.277

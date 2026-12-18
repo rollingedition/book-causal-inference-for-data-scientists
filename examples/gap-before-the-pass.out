@@ -1,0 +1,4 @@
+pre-period gap, buyers minus others, orders per user, weeks -8 to -1: 0.69 [0.55, 0.81]
+interval: 95% percentile bootstrap over users, B = 500
+n, buyers and others: 5,467 and 14,533
+true effect before week 0 (simulator), orders per user: 0.000

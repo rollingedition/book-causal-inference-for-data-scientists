@@ -1,0 +1,12 @@
+n: 329,509
+OLS, log weekly wage on years of schooling, HC1 (not the LATE): 0.071 [0.070, 0.072]
+interval method, OLS and robust 2SLS lines: normal approximation, 1.96 x SE, heteroskedasticity-robust
+2SLS, effect of years of schooling, a weighted average (not a LATE (compliers)), one instrument (first quarter), no controls, by hand = IV2SLS: 0.102 [0.055, 0.149]
+2SLS, one instrument, clustered by year and quarter of birth (40 clusters): 0.102 [-0.048, 0.252]
+first-stage F, one instrument, homoskedastic: 67.6
+first-stage F, one instrument, clustered by year and quarter of birth (40 clusters): 2.2
+partial R-squared, quarter 1, one instrument: 0.000205
+2SLS, effect of years of schooling, a weighted average (not a LATE (compliers)), 30 instruments (quarter by year), year dummies as controls, robust, by hand: 0.089 [0.057, 0.121]
+2SLS, 30 instruments, year dummies as controls, clustered by year and quarter of birth (40 clusters): 0.089 [0.065, 0.114]
+first-stage F, 30 instruments, joint, homoskedastic, 30 excluded: 4.9
+first-stage F, 30 instruments, clustered by year and quarter of birth (40 clusters), not reported: clustered covariance singular with 30 instruments and 40 clusters

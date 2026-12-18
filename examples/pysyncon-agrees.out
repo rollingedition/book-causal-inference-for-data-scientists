@@ -1,0 +1,9 @@
+book, SLSQP on the simplex, pre-period RMSPE, orders per zone-week: 81.4
+pysyncon, inner SLSQP at default tolerance, pre-period RMSPE, orders per zone-week: 81.4
+book, estimate, gap over weeks 40 to 51, orders per zone-week: 496.9
+pysyncon, inner SLSQP at default tolerance, estimate, gap over weeks 40 to 51, orders per zone-week: 496.5
+pysyncon, inner SLSQP with ftol 1e-14, estimate, gap over weeks 40 to 51, orders per zone-week: 496.9
+estimate difference, pysyncon at default tolerance less book, orders per zone-week: -0.37
+estimate difference, percent of the book's estimate: -0.1%
+largest weight difference, pysyncon at default tolerance against the book: 0.0097
+predictor rows, largest standard deviation over smallest: 1.03

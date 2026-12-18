@@ -1,0 +1,7 @@
+n: 40,000
+ITT, orders per user (messaged minus not): 0.09 [0.01, 0.17]
+first stage, share buying (messaged minus not): 26.7% [25.9, 27.6] percentage points
+Wald estimate, LATE (compliers), orders per user: 0.332 [0.048, 0.675]
+OLS of orders on buying, HC1 (not the LATE or the ATE): 0.071 [-0.022, 0.164]
+true effect (simulator), LATE (compliers), orders per user, n = 40,000: 0.316
+true effect (simulator), ATE, all users, orders per user, n = 40,000: 0.277

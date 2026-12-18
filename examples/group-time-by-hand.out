@@ -1,0 +1,27 @@
+opening cohorts (n): 3
+zones per cohort (n): 12
+never-opened control zones (n): 12
+base week for every cohort: the week before it opens
+group opening week 52, week 52, event time 0, effect (orders per zone-week): 23.75
+group opening week 52, week 52, event time 0, true effect (simulator): 42.25
+group opening week 52, week 59, event time 7, effect (orders per zone-week): 257.83
+group opening week 52, week 59, event time 7, true effect (simulator): 293.49
+group opening week 60, week 60, event time 0, effect (orders per zone-week): 28.08
+group opening week 60, week 60, event time 0, true effect (simulator): 45.70
+group opening week 60, week 67, event time 7, effect (orders per zone-week): 299.92
+group opening week 60, week 67, event time 7, true effect (simulator): 317.41
+group opening week 68, week 68, event time 0, effect (orders per zone-week): -19.42
+group opening week 68, week 68, event time 0, true effect (simulator): 43.27
+group opening week 68, week 75, event time 7, effect (orders per zone-week): 253.75
+group opening week 68, week 75, event time 7, true effect (simulator): 300.54
+event time -2, all cohorts open at that lag, effect (orders per zone-week): -5.03
+event time -2, all cohorts open at that lag, true effect (simulator): 0.00
+event time 0, all cohorts open at that lag, effect (orders per zone-week): 10.81
+event time 0, all cohorts open at that lag, true effect (simulator): 43.74
+event time 7, all cohorts open at that lag, effect (orders per zone-week): 270.50
+event time 7, all cohorts open at that lag, true effect (simulator): 303.81
+overall ATT, treated zone-weeks, effect (orders per zone-week): 340.92
+overall ATT, treated zone-weeks, true effect (simulator): 355.57
+overall ATT, relative to the truth: -4.1%
+overall ATT, not-yet-treated and never-opened controls, effect (orders per zone-week): 340.79
+overall ATT, not-yet-treated and never-opened controls, relative to the truth: -4.2%

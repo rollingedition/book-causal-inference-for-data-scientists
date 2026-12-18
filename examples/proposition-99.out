@@ -1,0 +1,19 @@
+design: outcome-only, no covariates, so the weights are not Abadie et al.'s
+donors (n): 38
+excluded units, programmes or tax rises in 1989 to 2000: Massachusetts, Arizona, Oregon, Florida, Alaska, Hawaii, Maryland, Michigan, New Jersey, New York, Washington, District of Columbia
+donors with weight above 0.001 (n): 6
+pre-period RMSPE, packs per capita: 1.66
+gap, 1989 to 2000, mean, packs per capita: -19.46
+gap, 2001 to 2019, mean, packs per capita: -16.68
+mean gap as a percent of the mean synthetic control, 1989 to 2000: -24.4%
+mean gap as a percent of the mean synthetic control, 2001 to 2019: -37.9%
+California post/pre RMSPE ratio, 1989 to 2000: 12.36
+largest placebo ratio, 1989 to 2000, Missouri: 26.12
+California rank among 39 units, 1989 to 2000 (1 is largest): 3
+permutation p, 1989 to 2000: p = 0.077
+California post/pre RMSPE ratio, 1989 to 2019: 11.39
+largest placebo ratio, 1989 to 2019, Missouri: 48.81
+California rank among 39 units, 1989 to 2019 (1 is largest): 7
+permutation p, 1989 to 2019: p = 0.179
+placebo donors (n): 38
+smallest permutation p this design can give, 1 over 39: 0.026

@@ -1,0 +1,8 @@
+matching, ATT: book | DoWhy: 0.005 | 0.005
+weighting, ATT (unclipped): book | DoWhy: 0.137 | 0.137
+weighting, ATE (unclipped): book | DoWhy: 0.260 | 0.260
+weighting, ATE clipped to [0.05, 0.95]: book | DoWhy default: 0.306 | 0.306
+matching, DoWhy's ATE (the size-weighted ATT and ATC matches): 0.240
+true effect (simulator), ATT over the buyers, orders per user: 0.245
+true effect (simulator), ATE over all users, orders per user: 0.237
+agreement, matching ATT and weighting ATT and ATE, to 1e-9: yes

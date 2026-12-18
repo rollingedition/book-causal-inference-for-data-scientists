@@ -1,0 +1,7 @@
+users (n): 20,000
+buyers (n): 5,467
+others (n): 14,533
+naive difference, buyers minus others, orders per user, weeks 0 to 7: 0.71 [0.58, 0.83]
+interval: 95% percentile bootstrap over users, B = 500
+true effect (simulator), ATT for buyers, orders per user: 0.245
+naive difference as a multiple of the true ATT: 2.92

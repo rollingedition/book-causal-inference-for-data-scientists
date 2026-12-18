@@ -1,0 +1,10 @@
+schema = 1
+experiment = "free-delivery-line"
+loads_from = "scenario"
+
+# Expected values from the truth functions (lib/world.py), at ROOT_SEED. Never read by analysis.
+
+[truth.effect_at_line]
+estimand = "effect at the line (return within 14 days)"
+planted = "+0.06 for orders at 4,000 cents or more, as planted"
+expected_value = 0.060000

@@ -1,0 +1,15 @@
+schema = 1
+experiment = "pass-trial-reminder"
+loads_from = "scenario"
+
+# Expected values from the truth functions (lib/world.py), at ROOT_SEED. Never read by analysis.
+
+[truth.ate]
+estimand = "ATE (everyone)"
+planted = "pass effect per user, reminder world; the reminder lift is not part of the pass effect"
+expected_value = 0.276696
+
+[truth.late_compliers]
+estimand = "LATE (compliers)"
+planted = "pass effect among compliers; the direct lift of 0.02 on messaged users is excluded from it"
+expected_value = 0.317218

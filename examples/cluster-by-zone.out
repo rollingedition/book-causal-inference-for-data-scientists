@@ -1,0 +1,13 @@
+zones (n): 24
+zone-weeks in the regression (n): 480
+2 by 2 DiD, ATT for wave-1 zone-weeks, weeks 52 to 59, orders per zone-week: 152.41
+true effect (simulator), ATT for wave-1 zone-weeks, weeks 52 to 59, orders per zone-week: 173.095
+standard error, HC1, zone-weeks as independent, statsmodels: 18.85
+standard error, zone-clustered, statsmodels: 24.40
+standard error, zone-clustered, by hand (lib.did, CR1): 24.40
+standard error, zone-clustered, pyfixest CRV1, default (zone fixed effects not counted): 23.78
+standard error, zone-clustered, pyfixest CRV1, fixed effects counted: 24.40
+interval, zone-clustered, statsmodels: [101.93, 202.88]
+interval, zone bootstrap, percentile: [107.87, 193.32]
+interval, HC1, t with 23 degrees of freedom: [113.42, 191.39]
+method: zone-clustered CR1 standard errors (24 zones; t with 23 degrees of freedom), bootstrap over zones B = 500 within arms; regression from statsmodels and pyfixest equals the 2 by 2

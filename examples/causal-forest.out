@@ -1,0 +1,11 @@
+users (n): 20,000
+true effect (simulator), ATE over all users, orders per user: 0.237
+causal forest, doubly robust ATE, orders per user: 0.160
+causal forest, doubly robust ATE, standard error, orders per user: 0.061
+causal forest, doubly robust ATE, interval (95%), orders per user: [0.041, 0.279]
+causal forest, doubly robust ATE, interval contains the true ATE (simulator): yes
+causal forest, doubly robust ATE, interval excludes zero: yes
+causal forest, mean of the per-user predictions, orders per user: 0.196
+causal forest, conservative bound from the per-user standard errors, not the ATE's interval, orders per user: [-0.351, 0.743]
+causal forest, error per user (RMSE against the true effect, simulator), orders: 0.325
+causal forest, correlation with each user's true effect (simulator): 0.584

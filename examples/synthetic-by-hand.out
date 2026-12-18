@@ -1,0 +1,17 @@
+donors (n): 32
+donors with weight above 0.001 (n): 11
+weight on z-north-02: 0.453
+weight on z-hill-06: 0.224
+weight on z-north-13: 0.082
+weight on z-hill-09: 0.059
+weight on z-north-04: 0.040
+pilot, mean orders per zone-week, weeks 0 to 39: 7035.6
+pre-period RMSPE, orders per zone-week: 81.4
+pre-period RMSPE, percent of the pilot's level: 1.2%
+estimate, gap over weeks 40 to 51, orders per zone-week: 496.9
+estimate, relative to the synthetic control: 7.0%
+equal-weight average of the donors, pre-period RMSPE, orders per zone-week: 1904.5
+equal-weight average of the donors, estimate, gap over weeks 40 to 51, orders per zone-week: -1396.2
+expected effect (simulator), ATT for the pilot, weeks 40 to 51, orders per zone-week: 539.7
+expected effect (simulator), relative, weeks 40 to 51: 7.7%
+figure: figures/pilot-against-synthetic.svg

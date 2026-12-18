@@ -1,0 +1,24 @@
+corrected graph, city and log_basket independent given nothing: p = 0.320
+corrected graph, city and new independent given nothing: p = 0.383
+corrected graph, city and office independent given nothing: p = 0.113
+corrected graph, log_basket and new independent given nothing: p = 0.741
+corrected graph, log_basket and platform independent given nothing: p = 0.727
+corrected graph, log_basket and pre_orders independent given nothing: p = 0.820
+corrected graph, log_basket and zone independent given nothing: p = 0.498
+corrected graph, new and office independent given nothing: p = 0.074
+corrected graph, new and platform independent given nothing: p = 0.864
+corrected graph, new and zone independent given nothing: p = 0.140
+corrected graph, office and platform independent given nothing: p = 0.237
+corrected graph, office and pre_orders independent given nothing: p = 0.400
+corrected graph, office and zone independent given nothing: p = 0.014
+corrected graph, independences tested: 13
+corrected graph, pairs not tested because both nodes are categorical (city, platform, zone): 2
+corrected graph, Holm threshold for the smallest p-value (5% over the tests): 0.0038
+corrected graph, rejections under Holm at 5%: 0
+old graph, city and pre_orders independent given nothing: p = 0.003
+old graph, log_basket and office independent given nothing: p < 0.001
+old graph, new and pre_orders independent given nothing: p < 0.001
+old graph, platform and pre_orders independent given nothing: p < 0.001
+old graph, pre_orders and zone independent given nothing: p < 0.001
+old graph, independences the corrected graph does not imply, tested: 5
+old graph, rejections under Holm at 5%: 5

@@ -1,0 +1,30 @@
+# Chapter estimate-what-the-delivery-pass-did's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.load-the-pass-logs]
+say = "The code loads the logs and counts who bought the pass at week 0. It averages each group's orders before and after week 0, and prints the group sizes, the buy rate, and the four averages: buyers and others, before and after."
+
+[examples.naive-difference]
+say = "The code takes the buyers' average orders after week 0 and subtracts the others'. It gives the difference an interval from resampling users, and prints it beside the simulator's true ATT for buyers, {{out:naive-difference:true effect (simulator), ATT for buyers, orders per user}}."
+
+[examples.gap-before-the-pass]
+say = "The code runs the same buyers-minus-others difference on the eight weeks before week 0, when the pass had not started, and prints it with its interval. The simulator's truth for that window is zero."
+
+[examples.adjust-for-history]
+say = "The code fits one regression of orders after week 0 on the pass, with pre-period orders, city and platform as controls. It works out the pass coefficient by hand, checks it against statsmodels, and prints it with its standard error and interval, beside the simulator's truths for the ATT and the ATE."
+
+[examples.first-causal-readout]
+say = "The code sets the naive difference and the regression's pass coefficient against the true ATT. It prints how far each lies from the truth, and draws the three numbers as a figure with their intervals."
+
+[terms]
+"5(4)" = "volume five, issue four"
+"82(4)" = "volume eighty-two, issue four"
+"(the Berkeley copy)" = " "
+"n-k" = "n minus k"
+"HC1" = "H C one"
+"1e" = "one times ten to the minus"
+"SE" = "standard error"
+
+[words]

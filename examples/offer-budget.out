@@ -1,0 +1,41 @@
+users in the test (n): 60,000
+users the budget offers to (n): 12,000
+true effect (simulator), ATE of the offer over all test users, orders per user: 0.049
+offering to a random 20%, orders gained at the budget, estimated: 926 (standard error 379)
+offering to a random 20%, orders gained at the budget, true effect (simulator): 585
+true effect (simulator), orders gained at the budget under the truth: 1793
+S-learner, orders gained at the budget under this ranking, estimated: 1116 (standard error 971)
+S-learner, true effect (simulator), orders gained at the budget under this ranking: 815
+S-learner, true effect (simulator) among the users it offers to, orders per user: 0.068
+S-learner, overlap with the users the truth offers to (share of the budget): 29.1%
+T-learner, orders gained at the budget under this ranking, estimated: 769 (standard error 1027)
+T-learner, true effect (simulator), orders gained at the budget under this ranking: 799
+T-learner, true effect (simulator) among the users it offers to, orders per user: 0.067
+T-learner, overlap with the users the truth offers to (share of the budget): 29.2%
+X-learner, orders gained at the budget under this ranking, estimated: 1945 (standard error 1012)
+X-learner, true effect (simulator), orders gained at the budget under this ranking: 798
+X-learner, true effect (simulator) among the users it offers to, orders per user: 0.066
+X-learner, overlap with the users the truth offers to (share of the budget): 28.8%
+DR-learner, orders gained at the budget under this ranking, estimated: 2128 (standard error 1031)
+DR-learner, true effect (simulator), orders gained at the budget under this ranking: 790
+DR-learner, true effect (simulator) among the users it offers to, orders per user: 0.066
+DR-learner, overlap with the users the truth offers to (share of the budget): 28.8%
+R-learner, orders gained at the budget under this ranking, estimated: 2175 (standard error 1021)
+R-learner, true effect (simulator), orders gained at the budget under this ranking: 788
+R-learner, true effect (simulator) among the users it offers to, orders per user: 0.066
+R-learner, overlap with the users the truth offers to (share of the budget): 28.4%
+pre-period orders, orders gained at the budget under this ranking, estimated: 1433 (standard error 1220)
+pre-period orders, true effect (simulator), orders gained at the budget under this ranking: 567
+pre-period orders, true effect (simulator) among the users it offers to, orders per user: 0.047
+pre-period orders, overlap with the users the truth offers to (share of the budget): 23.6%
+S-learner, estimated gain minus the pre-period rule's, orders: -317 (paired standard error 1225)
+S-learner, estimated gain minus random 20%'s, orders: 190 (paired standard error 791)
+T-learner, estimated gain minus the pre-period rule's, orders: -664 (paired standard error 1173)
+T-learner, estimated gain minus random 20%'s, orders: -157 (paired standard error 877)
+X-learner, estimated gain minus the pre-period rule's, orders: 511 (paired standard error 1218)
+X-learner, estimated gain minus random 20%'s, orders: 1019 (paired standard error 869)
+DR-learner, estimated gain minus the pre-period rule's, orders: 695 (paired standard error 1162)
+DR-learner, estimated gain minus random 20%'s, orders: 1202 (paired standard error 822)
+R-learner, estimated gain minus the pre-period rule's, orders: 741 (paired standard error 1179)
+R-learner, estimated gain minus random 20%'s, orders: 1249 (paired standard error 830)
+pre-period orders, estimated gain minus random 20%'s, orders: 507 (paired standard error 1013)

@@ -1,0 +1,31 @@
+schema = 1
+experiment = "dark-store-rollout"
+loads_from = "panel"
+
+# Expected values from lib/panels.py `panel("dark-store-rollout")["truth"]`, at ROOT_SEED, second pass (36 treated
+# zones; effect time constant 24 weeks; panel user scale 12). Never read by analysis.
+
+[truth.att_overall]
+estimand = "ATT: orders per zone-week, averaged over treated zone-weeks (all waves)"
+planted = "relative 0.12 x (1 - exp(-(k+1)/24)) on the untreated expected orders, times the panel user scale"
+expected_value = 355.574
+
+[truth.att_overall_rel]
+estimand = "relative ATT over treated zone-weeks"
+planted = "mean of the relative effect over treated zone-weeks"
+expected_value = 0.040
+
+[truth.att_wave1]
+estimand = "ATT for wave 1 (week 52), all post weeks"
+planted = "as above"
+expected_value = 416.190
+
+[truth.att_event_00]
+estimand = "ATT at event time 0 (opening week), all waves"
+planted = "as above at k = 0"
+expected_value = 43.739
+
+[truth.att_event_07]
+estimand = "ATT at event time 7, waves 1 and 2 (the waves open that long)"
+planted = "as above at k = 7"
+expected_value = 303.813

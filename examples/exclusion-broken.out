@@ -1,0 +1,10 @@
+Wald estimate, LATE (compliers), message only (exclusion holds), n = 40,000: 0.332 [0.001, 0.650]
+ITT, orders per user, message only (exclusion holds): 0.09
+true effect (simulator), LATE (compliers), message only (exclusion holds), n = 40,000: 0.316
+Wald estimate, LATE (compliers), message and reminder (exclusion fails), n = 40,000: 0.535 [0.186, 0.830]
+ITT, orders per user, message and reminder (exclusion fails): 0.14
+true effect (simulator), LATE (compliers), message and reminder (exclusion fails), n = 40,000: 0.317
+planted reminder lift, messaged users, relative (simulator): 2.0%
+expected ITT the reminder adds, orders per user (simulator, expected): 0.052
+expected Wald estimate, LATE (compliers), message and reminder (simulator, expected): 0.517
+expected bias of the Wald estimate, message and reminder (simulator, expected): 0.200

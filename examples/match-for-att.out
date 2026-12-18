@@ -1,0 +1,15 @@
+matched ATT, nearest neighbour with replacement, orders per user: 0.005
+matched ATT, nearest neighbour without replacement, orders per user: 0.329
+buyers (n): 5,467
+true effect (simulator), ATT over the buyers, orders per user: 0.245
+matched ATT, with replacement, interval: 0.005 [-0.162, 0.301]
+interval method: 95% percentile bootstrap over users, B = 500; the scores are not refitted in each draw
+interval contains the true ATT (simulator): yes
+distance from the true ATT, orders per user: -0.240
+controls used as a match: 3,335
+most buyers matched to one control: 27
+buyers matched more than 0.05 away in score, with replacement: 0.1%
+buyers matched more than 0.05 away in score, without replacement: 26.8%
+mean score gap, highest tenth of buyers, with replacement: 0.002
+mean score gap, highest tenth of buyers, without replacement: 0.241
+distance from the true ATT without replacement, orders per user: 0.084

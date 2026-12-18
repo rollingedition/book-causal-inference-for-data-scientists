@@ -1,0 +1,10 @@
+graph: 14 nodes, 31 edges, latent: U_basket, U_rate, U_signup
+minimal backdoor set, by hand: city, log_basket, new, office, platform, pre_orders, zone
+chapter 1's set blocks every backdoor path: no
+the empty set blocks every backdoor path: no
+DoWhy backdoor, sorted: city, log_basket, new, office, platform, pre_orders, zone
+DoWhy backdoor1, sorted: city, log_basket, new, office, platform, pre_orders, zone
+DoWhy backdoor2, sorted: city, log_basket, new, office, platform, pre_orders, zone
+DoWhy estimands found, sorted: backdoor, backdoor1, backdoor2, general1, general_adjustment
+figure: figures/pass-graph.svg
+figure pass-graph shades: city, log_basket, new, office, platform, pre_orders, zone

@@ -1,0 +1,15 @@
+wave 1 zones (n): 12
+never-opened zones (n): 12
+true effect (simulator), wave 1 against never, weeks 52 to 59 (orders per zone-week): 171.406
+2 by 2, wave 1 against never, weeks 52 to 59 (orders per zone-week): 306.94
+2 by 2, relative to its truth: 79.1%
+true effect (simulator), ATT over treated zone-weeks (orders per zone-week): 355.137
+TWFE pooled coefficient (orders per zone-week): 437.27
+TWFE, relative to the truth: 23.1%
+group-time overall ATT, never-opened controls (orders per zone-week): 399.88
+group-time overall ATT, never-opened controls, relative to the truth: 12.6%
+group-time overall ATT, not-yet-treated and never-opened controls, relative to the truth: 13.7%
+imputation overall ATT (orders per zone-week): 536.46
+imputation overall ATT, relative to the truth: 51.1%
+TWFE on expected outcomes, simulator, relative to the truth: 23.9%
+group-time on expected outcomes, simulator, relative to the truth: 23.6%

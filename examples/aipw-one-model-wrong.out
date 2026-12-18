@@ -1,0 +1,12 @@
+ATE, regression, both models include pre-period orders, orders per user: 0.23
+ATE, IPW, both models include pre-period orders, orders per user: 0.26
+ATE, AIPW, both models include pre-period orders, orders per user: 0.24
+ATE, regression, outcome model leaves out pre-period orders, orders per user: 0.63
+ATE, IPW, outcome model leaves out pre-period orders, orders per user: 0.26
+ATE, AIPW, outcome model leaves out pre-period orders, orders per user: 0.26
+ATE, regression, choice model leaves out pre-period orders, orders per user: 0.23
+ATE, IPW, choice model leaves out pre-period orders, orders per user: 0.66
+ATE, AIPW, choice model leaves out pre-period orders, orders per user: 0.25
+true effect (simulator), ATE over all users, orders per user: 0.237
+buyers (n): 5,467
+figure: figures/one-model-wrong.svg

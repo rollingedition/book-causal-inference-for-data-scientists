@@ -1,0 +1,16 @@
+test users (n): 60,000
+offered share of the test: 0.500
+Qini area, S-learner, orders: 779.1
+Qini area, T-learner, orders: 317.2
+Qini area, X-learner, orders: 633.8
+Qini area, DR-learner, orders: 616.0
+Qini area, R-learner, orders: 481.9
+Qini area, pre-period orders, orders: 202.3
+Qini area, true effect (simulator), orders: 500.2
+ranking by the true effect (simulator), Qini curve at the budget, orders gained on the test's outcomes: 1905
+binary outcome, ordered at least once in the 8 weeks, share of users: 0.583
+binary Qini ratio by hand, DR-learner: 0.0013
+binary Qini ratio, scikit-uplift qini_auc_score, DR-learner: 0.0013
+binary Qini ratio by hand, pre-period orders: -0.0031
+binary Qini ratio, scikit-uplift qini_auc_score, pre-period orders: -0.0031
+figure: figures/qini-curves.svg

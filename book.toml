@@ -1,0 +1,13 @@
+slug = "causal-inference-for-data-scientists"
+title = "Causal Inference for Data Scientists"
+subtitle = "Estimate what a change caused when nobody randomised it: graphs that say what to adjust for, matching and weighting, doubly robust and double machine learning estimates, effects that differ from user to user, instruments, rollouts in waves, synthetic controls and thresholds. Each method is shown recovering or missing a known truth on a simulated app."
+summary = "How to estimate what a change caused when nobody randomised it: causal graphs, matching and weighting, doubly robust and double machine learning estimates, effects that differ between users, sensitivity to an unlogged confounder, instruments, difference in differences for rollouts, synthetic controls and thresholds, on a simulated app with known truths."
+status = "live"
+level = "foundations"
+reader = "For a data scientist who writes Python and pandas and has fitted a regression or a gradient-boosting model, and who is asked what a change caused when no experiment was run."
+skills = ["causal-inference", "experimentation", "supervised-learning"]
+areas = ["data-science", "machine-learning"]
+line = "main"
+core_libraries = []
+expert_reviewer = ""
+sponsor = ""

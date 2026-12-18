@@ -1,0 +1,9 @@
+users within 400 cents of the line (n): 6,257
+true effect (simulator), effect at the line, in percentage points: 6.0%
+conventional local linear effect, bandwidth 400 cents, in percentage points: 10.3% [5.1%, 15.6%]
+estimated bias correction, pilot 400 cents, in percentage points: 2.8%
+bias-corrected effect, bandwidth 400 cents, pilot 400 cents, in percentage points: 7.5% [-0.2%, 15.3%]
+robust interval width less conventional width, in percentage points: 5.0%
+bias-corrected effect, bandwidth 400 cents, pilot 300 cents, in percentage points: 6.7%
+bias-corrected effect, bandwidth 400 cents, pilot 600 cents, in percentage points: 10.5%
+expected bias-corrected effect (simulator), bandwidth 400 cents, pilot 400 cents, in percentage points: 11.2%

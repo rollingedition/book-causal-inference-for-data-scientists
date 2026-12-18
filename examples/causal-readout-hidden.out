@@ -1,0 +1,15 @@
+hidden-household world, estimand: the ATE for the main estimate (average effect of the pass over all users, orders per user); the pass coefficient for the refuters; the partially linear coefficient for the bound
+hidden-household world, main estimate, AIPW, ATE: 0.994
+hidden-household world, main estimate, AIPW, ATE, 95 percent interval (bootstrap of scores over users), lower: 0.820
+hidden-household world, main estimate, AIPW, ATE, 95 percent interval (bootstrap of scores over users), upper: 1.176
+hidden-household world, true effect (simulator), ATE over all users: 0.305
+hidden-household world, linear regression, pass coefficient, the estimate the refuters refit: 0.788
+hidden-household world, refuter, placebo treatment, new coefficient: -0.004
+hidden-household world, refuter, random common cause, new coefficient: 0.787
+hidden-household world, refuter, data subset 80 percent, new coefficient: 0.797
+hidden-household world, partially linear estimate, DoubleML, orders per user: 0.886
+hidden-household world, true effect (simulator), variance-weighted average of effects, orders per user: 0.317
+hidden-household world, sensitivity bound at cf_y and cf_d 0.03, rho 1, lower: 0.640
+hidden-household world, sensitivity bound at cf_y and cf_d 0.03, rho 1, upper: 1.132
+hidden-household world, sensitivity bound confidence interval, lower: 0.530
+hidden-household world, sensitivity bound confidence interval, upper: 1.237

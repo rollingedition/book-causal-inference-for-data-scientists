@@ -1,0 +1,14 @@
+schema = 1
+name = "pass-discount-offer"
+title = "The pass discount offer, with a newer outside group"
+question = "Among users offered half price for three months, what did redeeming do to orders, and what does comparing redeemers with users who never entered the test say?"
+estimand = "ATT among redeemers; ITT of the offer per user; the LaLonde comparison with outside users"
+unit = "user"
+window = "8 weeks from the offer (56 days); pre-period: 8 weeks before the offer"
+treatment = "redeemed the offer (half price for 3 months); only offered users can redeem"
+outcome = "orders in the 8 weeks (count)"
+population = "60,000 test users, 1:1 offered and held out (30,000 each); 60,000 outside users who signed up after the test started (70% new)"
+assumed_graph = ["pre_orders -> redeem", "new -> redeem", "new -> orders", "offered -> redeem", "redeem -> orders", "outside -> new", "pre_orders -> orders"]
+method = "Intention to treat from the 1:1 split (difference in means); the offer as instrument for redemption (Wald); the LaLonde comparison of redeemers with outside users, adjusted on observed covariates; CATE targeting with a 20% budget (12,000 of 60,000)."
+seeds = ["scenario/pass-discount-offer/orders_pre", "scenario/pass-discount-offer/orders_post", "scenario/pass-discount-offer/assign", "scenario/pass-discount-offer/redeem", "scenario/pass-discount-offer/outside_new", "scenario/pass-discount-offer/outside_signup_new", "scenario/pass-discount-offer/outside_signup_est", "world/users/* (shared)", "analysis/{example_id}/bootstrap"]
+notes = "One-sided non-compliance: held-out and outside users cannot redeem. Exclusion holds by construction: being offered without redeeming changes nothing. Planner change: redemption intercept -0.95 (plan -0.6), which moves take-up to 31% and the mean offer effect to 3.8% relative (inside 2% to 4%)."

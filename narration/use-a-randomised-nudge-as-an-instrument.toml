@@ -1,0 +1,38 @@
+# Chapter use-a-randomised-nudge-as-an-instrument's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.who-complies]
+say = "The code draws the simulator's planted types for the message trial: compliers, always-takers and never-takers. It checks that each user is in exactly one type, and that no never-taker bought, no unmessaged complier bought and every always-taker bought. It prints the count of each type with its share, the complier share for new users and for established users, and how many users were messaged. It also prints a balance check for the two groups: mean pre-period orders and the share of new users, messaged against not."
+
+[examples.wald-by-hand]
+say = "The code computes the Wald ratio by hand: the intention-to-treat difference in orders, divided by the first stage, the difference in the share buying between messaged and unmessaged users. Each estimate is printed with a percentile bootstrap interval over users, from 500 resamples. It also prints the regression of orders on buying, with its own interval, and the two simulator truths, the LATE for compliers and the ATE for all users. It checks that the Wald interval covers the LATE truth and that the regression's interval misses it."
+
+[examples.two-stage-by-hand]
+say = "The code runs two-stage least squares by hand, first with no control and then with pre-period orders as a control, and checks each against the linearmodels IV2SLS class. It also checks the first-stage F by hand against linearmodels' own F. Each 2SLS line prints its interval on the same line as its estimate, and the method on a line of its own: a normal approximation, 1.96 times the standard error, with homoskedastic standard errors over n minus k."
+
+[examples.exclusion-broken]
+say = "The code runs the Wald ratio twice: once in the trial where only the message is sent, and once where a reminder also goes out and raises orders for messaged users whether or not they buy. Each estimate is printed with its bootstrap interval, its intention-to-treat difference and its simulator truth. It also prints the planted lift of the reminder, a relative lift and not a count of orders. It prints the expected values computed from the planted arrays, labelled as the model's expected values: the ITT the reminder adds, the Wald estimate with the reminder, and its bias. It asserts that the broken estimate sits above its truth."
+
+[examples.weak-message]
+say = "The code runs the Wald ratio and two-stage least squares for a trial where only one user in a hundred complies. It prints the first stage, the difference in the share buying between messaged and unmessaged users, and the first-stage F by hand, and asserts that the F is below 10. It prints linearmodels' default statistic beside it, which is a chi-squared statistic, not an F. Then it prints the 2SLS estimate with its bootstrap interval, the OLS estimate, and the simulator truths."
+
+[examples.quarter-of-birth]
+say = "The code reads the shipped quarter-of-birth extract, which has no simulator truth, and runs three regressions of log weekly wage on years of schooling: OLS, two-stage least squares with the first quarter as one instrument, and two-stage least squares with thirty instruments, the quarters by year of birth, with year dummies as controls. It prints each estimate with its robust interval. Beside the one-instrument and thirty-instrument lines it prints the interval clustered by year and quarter of birth, with 40 clusters, and beside the one-instrument F it prints the clustered first-stage F. It prints the partial R-squared of quarter 1 beside its F. It prints the joint first-stage F for the thirty, and says that the clustered statistic for the thirty is not reported, because the instruments are the cells the errors are clustered on and the clustered covariance is singular. It checks the thirty-instrument estimate by hand against linearmodels on every eleventh row, to keep the run short."
+
+[terms]
+"0.200" = "zero point two"
+"ITT" = "I T T"
+"IV" = "I V"
+"IV2SLS" = "I V two S L S"
+"OLS" = "O L S"
+"HC1" = "H C one"
+"R²" = "R squared"
+"DOI" = "D O I"
+"CC0" = "C C zero"
+"III" = "three"
+
+[words]
+"chi2" = "chi squared"
+"McCrary" = "Mc Crary"

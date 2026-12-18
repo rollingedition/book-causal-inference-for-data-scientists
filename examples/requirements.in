@@ -1,0 +1,20 @@
+# Top-level pins for the examples. Compile with:
+#   uv pip compile requirements.in -p 3.13 --exclude-newer 2026-12-14T00:00:00Z -o requirements.txt
+numpy==2.5.5              # array maths under every estimator and simulator
+scipy==1.18.1            # SLSQP for synthetic-control weights; optimisers and distributions
+pandas==3.1.2            # data frames for every example
+statsmodels==0.15.0      # OLS with cluster and HC1 standard errors
+wrapt==2.5.2             # pinned for the DoWhy and statsmodels import chain
+scikit-learn==1.9.1      # HistGradientBoosting nuisance models and cross-fitting
+econml==0.17.1           # LinearDML and CausalForestDML
+dowhy==0.14              # causal graphs, backdoor identification, refuters
+doubleml==0.11.5         # DoubleMLPLR, DoubleMLIRM and DoubleMLDIDMulti
+pyfixest==0.70.1         # two-way fixed effects, did2s, saturated event study
+within-py==0.4.0         # fixed-effects absorption used by pyfixest
+linearmodels==7.1        # IV2SLS with robust errors
+pysyncon==1.7.0          # synthetic control method
+scikit-uplift==0.7.1     # Qini curve and Qini AUC for uplift models
+matplotlib==3.11.2       # figures in the book
+threadpoolctl==3.8.0     # checks and limits BLAS thread pools in the examples
+pytest==9.2.0            # runs the example checks
+pyarrow==26.0.1          # reads the quarter-of-birth Parquet (newest release on or before 2026-12-14)

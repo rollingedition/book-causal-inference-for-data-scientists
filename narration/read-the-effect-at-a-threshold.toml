@@ -1,0 +1,35 @@
+# Chapter read-the-effect-at-a-threshold's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.rd-by-hand]
+say = "The code takes the free-delivery scenario and fits a straight line on each side of the line, using the users within 200, 400 and 600 cents of it. It starts with the true effect at the line from the simulator, {{out:rd-by-hand:true effect (simulator), effect at the line, in percentage points}}. Then, for each width, it prints the number of users in the window and the estimate at the line with its interval. The fit at 200 cents gives {{out:rd-by-hand:local linear effect at the line, bandwidth 200 cents, in percentage points}}. It also fits the simulator's expected returns at 400 cents, with and without the top-up users' extra returns, which give {{out:rd-by-hand:expected local linear effect at the line (simulator), bandwidth 400 cents, in percentage points}} and {{out:rd-by-hand:expected local linear effect at the line, top-up users' extra returns taken out (simulator), bandwidth 400 cents, in percentage points}}. It also draws the share of users who returned, in bins of 100 cents, with the 400-cent lines on each side."
+
+[examples.rd-bias-corrected]
+say = "The code takes the users within 400 cents of the line and prints the conventional estimate at the line with its interval. It then prints the estimated bias correction, the bias-corrected estimate with its robust interval, and how much wider that interval is. It repeats the corrected estimate at pilots of 300 and 600 cents, as points only, and prints the simulator's expected corrected estimate. The conventional estimate is {{out:rd-bias-corrected:conventional local linear effect, bandwidth 400 cents, in percentage points}}, the estimated correction is {{out:rd-bias-corrected:estimated bias correction, pilot 400 cents, in percentage points}}, and the bias-corrected estimate, with its pilot at the same 400 cents, is {{out:rd-bias-corrected:bias-corrected effect, bandwidth 400 cents, pilot 400 cents, in percentage points}}. At pilots of 300 and 600 cents it gives {{out:rd-bias-corrected:bias-corrected effect, bandwidth 400 cents, pilot 300 cents, in percentage points}} and {{out:rd-bias-corrected:bias-corrected effect, bandwidth 400 cents, pilot 600 cents, in percentage points}}. The expected corrected estimate is {{out:rd-bias-corrected:expected bias-corrected effect (simulator), bandwidth 400 cents, pilot 400 cents, in percentage points}}."
+
+[examples.bunching]
+say = "The code counts the users whose baskets fall in the band under the line and in the band over it, and sets the upper count beside the simulator's natural count there. Then it runs the density test at the line twice. On the observed baskets it gives a log density ratio of {{out:bunching:density test with the bunchers, log density ratio at 4,000 cents, bandwidth 400 cents}}. On the natural baskets, with the bunchers taken out, it gives {{out:bunching:density test without the bunchers (simulator), log density ratio at 4,000 cents}}. The last line is the true jump in the density for the natural baskets, which is zero."
+
+[examples.donut]
+say = "The code drops every user within 150 cents of the line on both sides, and prints how many that removes. It then fits a local linear line at 400 cents to the users who remain, and prints that estimate beside the estimate with the donut left in, each with its interval and its count. It also prints the simulator's expected values for both. The expected estimate without the donut is {{out:donut:expected no donut effect at the line (simulator), bandwidth 400 cents, in percentage points}}, and with the donut it is {{out:donut:expected donut effect at the line (simulator), bandwidth 400 cents, in percentage points}}."
+
+[terms]
+"arXiv 1809.00236" = "the archive supplement"
+"3,400" = "three thousand four hundred"
+"GNU" = "guh-noo"
+"S.2.2" = "S two point two"
+"S.2.3" = "S two point three"
+"GPL-3.0-only" = "G P L three point zero only"
+"200" = "two hundred"
+"400" = "four hundred"
+"600" = "six hundred"
+"150" = "one hundred and fifty"
+"3,960" = "three thousand nine hundred and sixty"
+"6,257" = "six thousand two hundred and fifty-seven"
+"8,583" = "eight thousand five hundred and eighty-three"
+"2,901" = "two thousand nine hundred and one"
+"3,356" = "three thousand three hundred and fifty-six"
+
+[words]

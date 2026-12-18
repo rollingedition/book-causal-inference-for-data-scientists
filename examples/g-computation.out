@@ -1,0 +1,10 @@
+buyers (n): 5,467
+users (n): 20,000
+ATT, g-computation, orders per user: 0.21
+ATE, g-computation, orders per user: 0.23
+true effect (simulator), ATT over the buyers, orders per user: 0.245
+true effect (simulator), ATE over all users, orders per user: 0.237
+ATT, g-computation, interval: 0.21 [0.12, 0.29]
+ATE, g-computation, interval: 0.23 [0.14, 0.32]
+interval method: 95% percentile bootstrap over users, B = 500; both outcome models refitted in each draw
+difference of unrounded estimates, ATE minus ATT, orders per user: 0.025

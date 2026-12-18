@@ -1,0 +1,27 @@
+# The book's own readings that every chapter shares (audio spec, "The lexicon and the check").
+# Only the drafter changes this file; a reading one chapter alone needs goes in that chapter's own file.
+
+[terms]
+"ATE" = "A T E"
+"ATT" = "A T T"
+"LATE" = "L A T E"
+"CATE" = "C A T E"
+"AIPW" = "A I P W"
+"DML" = "D M L"
+"IPW" = "I P W"
+"SMD" = "S M D"
+"2SLS" = "two S L S"
+"TWFE" = "T W F E"
+"DiD" = "D I D"
+"RD" = "R D"
+"EconML" = "Econ M L"
+"DoubleML" = "Double M L"
+
+[words]
+"et al." = "and colleagues"
+"Qini" = "kee-nee"
+"DoWhy" = "Do Why"
+"pyfixest" = "pie fixest"
+"pysyncon" = "pie sync on"
+"linearmodels" = "linear models"
+"numpy" = "num pie"

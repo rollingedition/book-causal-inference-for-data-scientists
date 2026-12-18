@@ -1,0 +1,15 @@
+schema = 1
+name = "delivery-pass-hidden"
+title = "The monthly pass with a hidden household"
+question = "What does an adjustment that cannot see household size get wrong about the pass?"
+estimand = "ATT (holders); the adjusted estimate's bias from the hidden household"
+unit = "user"
+window = "pre: weeks -8 to -1; post: weeks 0 to 7"
+treatment = "buys the monthly pass at week 0"
+outcome = "orders in the post window (count)"
+population = "the same first 20,000 users as delivery-pass, with household terms on (household size is not observed)"
+assumed_graph = ["city -> zone", "city -> pass", "platform -> pass", "new -> pass", "zone -> pass", "office -> pass", "log_basket -> pass", "pre_orders -> pass", "U_rate -> pre_orders", "U_signup -> pre_orders", "new -> U_signup", "new -> pre_orders", "city -> pre_orders", "platform -> pre_orders", "zone -> pre_orders", "U_rate -> orders", "city -> orders", "platform -> orders", "zone -> orders", "new -> orders", "office -> orders", "log_basket -> orders", "office -> U_basket", "U_basket -> log_basket", "U_basket -> fee", "office -> fee", "pass -> fee", "fee -> orders", "pass -> orders", "pass -> rating", "orders -> rating", "household -> pass", "household -> orders"]
+latent = ["U_rate", "U_signup", "U_basket", "household"]
+method = "Regression adjustment for the ATT on observed covariates, as delivery-pass. The bias from the hidden household is the shift in that estimate when the household terms are on, read against the clean world's ATT."
+seeds = ["every stream of scenario/delivery-pass (shared, the same users)", "world/households/size"]
+notes = "Household terms (recalibrated 2026-12-17: at +0.25 and 0.10 the hidden household moved regression adjustment by 0.003, too little to teach): choice logit +0.60 per person above two; post-window order rate x exp(0.30 per person above two), as HIDDEN_CHOICE_HOUSEHOLD and HIDDEN_ORDER_LOG, used only by this world (chapter 7's trial keeps HOUSEHOLD_ORDER_LOG 0.10). A linear regression adjustment on the observed set now lands about 0.52 above the ATT of 0.341. Pre-period orders do not carry the household term, so the household is invisible to the observed covariates. Clean and hidden worlds differ only in these terms (a test asserts it). GRAPH (corrected, chapter 6 material): the clean graph of delivery-pass plus household, a latent node with edges to pass and orders and no edge to pre_orders or fee. No observed set blocks the household path, so DoWhy 0.14's identify_effect returns an empty backdoor set (not identifiable by backdoor). The household is the only unobserved confounder; its bias is measured in notes/probes/pass-graph.md."

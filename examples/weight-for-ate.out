@@ -1,0 +1,13 @@
+IPW ATE, stabilised and normalised, orders per user: 0.260 [0.091, 0.432]
+interval method: 95% percentile bootstrap over users, B = 500; the scores are not refitted in each draw
+true effect (simulator), ATE over all users, orders per user: 0.237
+largest ATE weight (a buyer): 34.83 at score 0.008
+largest ATT weight (a control): 7.37 at score 0.880
+IPW ATT, controls weighted by score / (1 - score), orders per user: 0.137
+true effect (simulator), ATT over the buyers, orders per user: 0.245
+IPW ATE with scores clipped to [0.05, 0.95], orders per user: 0.306
+change from clipping, orders per user: 0.046
+IPW ATE after trimming to [0.1, 0.9], users kept: 15,043
+IPW ATE after trimming, orders per user: 0.149
+true effect (simulator), ATE over the users kept after trimming, orders per user: 0.244
+largest ATE weight after trimming: 5.48

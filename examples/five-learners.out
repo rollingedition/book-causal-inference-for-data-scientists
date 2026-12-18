@@ -1,0 +1,28 @@
+users (n): 20,000
+true effect (simulator), ATE over all users, orders per user: 0.237
+true effect (simulator), ATT over the buyers, orders per user: 0.245
+true effect (simulator), mean of each user's own effect, orders per user: 0.237
+pre-period orders none, share of users: 46.0%
+pre-period orders none, buy rate (share who bought the pass): 23.9%
+true effect (simulator), pre-period orders none, orders per user: 0.055
+pre-period orders 1 to 6, share of users: 43.8%
+pre-period orders 1 to 6, buy rate (share who bought the pass): 29.0%
+true effect (simulator), pre-period orders 1 to 6, orders per user: 0.262
+pre-period orders more than 6, share of users: 10.2%
+pre-period orders more than 6, buy rate (share who bought the pass): 35.6%
+true effect (simulator), pre-period orders more than 6, orders per user: 0.950
+S-learner, mean estimated effect, orders per user: 0.170
+S-learner, error per user (RMSE against the true effect, simulator), orders: 0.441
+S-learner, correlation with each user's true effect (simulator): 0.431
+T-learner, mean estimated effect, orders per user: 0.231
+T-learner, error per user (RMSE against the true effect, simulator), orders: 1.137
+T-learner, correlation with each user's true effect (simulator): 0.235
+X-learner, mean estimated effect, orders per user: 0.218
+X-learner, error per user (RMSE against the true effect, simulator), orders: 0.895
+X-learner, correlation with each user's true effect (simulator): 0.267
+DR-learner, mean estimated effect, orders per user: 0.221
+DR-learner, error per user (RMSE against the true effect, simulator), orders: 2.743
+DR-learner, correlation with each user's true effect (simulator): 0.122
+R-learner, mean estimated effect, orders per user: 0.189
+R-learner, error per user (RMSE against the true effect, simulator), orders: 1.419
+R-learner, correlation with each user's true effect (simulator): 0.136

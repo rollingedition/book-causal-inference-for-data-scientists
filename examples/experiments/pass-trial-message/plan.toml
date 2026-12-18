@@ -1,0 +1,14 @@
+schema = 1
+name = "pass-trial-message"
+title = "A message that asks users to buy the pass"
+question = "Does buying the pass change orders for users who buy only because they were messaged, and how do the estimators compare?"
+estimand = "LATE (compliers) and ATE (everyone)"
+unit = "user"
+window = "pre: 8 weeks before the message; outcome: 8 weeks from the message"
+treatment = "pass purchased after the message"
+outcome = "orders in the 8 weeks (count)"
+population = "40,000 users; 20,000 messaged (exact half); household terms on"
+assumed_graph = ["messaged -> pass", "type -> pass", "household -> pass", "household -> orders", "pass -> orders", "pre_orders -> orders", "new -> pass"]
+method = "Wald (IV) estimator with the message as instrument, for compliers; OLS on buying with observed covariates as the contrast. Truths are labelled LATE (compliers) and ATE (everyone)."
+seeds = ["scenario/pass-trial-message/orders_pre", "scenario/pass-trial-message/orders_post", "scenario/pass-trial-message/assign", "scenario/pass-trial-message/type", "world/users/* (shared)", "world/households/size", "analysis/{example_id}/bootstrap"]
+notes = "Planner changes (plan 2.3): complier probability 0.90 for new users and 0.15 for established (plan 0.45 and 0.25), and new-user direct effect TRIAL_M_NEW = 3.0 (plan 1.5). With the plan's values the LATE and ATE differ by 0.0% (new users' effect is 0.6 x m_new because their base rate is lower), so the check could not pass. The fallback (m_new = 2.0) gives 0.0% too."

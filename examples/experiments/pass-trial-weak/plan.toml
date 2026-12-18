@@ -1,0 +1,14 @@
+schema = 1
+name = "pass-trial-weak"
+title = "A message with few compliers (weak instrument)"
+question = "What happens to the Wald and OLS estimates when the message moves almost no one?"
+estimand = "LATE (compliers) and ATE (everyone), with the first-stage strength"
+unit = "user"
+window = "pre: 8 weeks before the message; outcome: 8 weeks from the message"
+treatment = "pass purchased after the message"
+outcome = "orders in the 8 weeks (count)"
+population = "40,000 users; 20,000 messaged (exact half); household terms on; compliers 1.0% of users"
+assumed_graph = ["messaged -> pass", "type -> pass", "household -> pass", "household -> orders", "pass -> orders"]
+method = "First-stage F of buying on the message (classic OLS), the Wald estimate, and OLS on buying with observed covariates; the F is read against 10."
+seeds = ["scenario/pass-trial-weak/orders_pre", "scenario/pass-trial-weak/orders_post", "scenario/pass-trial-weak/assign", "scenario/pass-trial-weak/type", "world/users/* (shared)", "world/households/size", "analysis/{example_id}/bootstrap"]
+notes = "Only the complier probability changes (1.0% for everyone); always-takers and never-takers keep the same probabilities as the message scenario. Realised compliers in the sample: 0.92% (sampling noise around 1.0%). First-stage F = 7.5."

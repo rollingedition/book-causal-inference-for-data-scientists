@@ -1,0 +1,9 @@
+adjusted for: pre-period orders, city, platform
+not adjusted for: new, office, log_basket, zone
+n: 20,000
+OLS pass coefficient, by hand (not the ATT or the ATE): 0.131 [0.059, 0.203]
+OLS pass coefficient, HC1 SE: 0.037 (interval: normal approximation, 1.96 x SE)
+OLS pass coefficient, statsmodels HC1: 0.131 (SE 0.037)
+pre-period orders coefficient: 0.843
+true effect (simulator), ATT for buyers, orders per user: 0.245
+true effect (simulator), ATE for all users, orders per user: 0.237

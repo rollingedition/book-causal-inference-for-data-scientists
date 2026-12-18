@@ -1,0 +1,29 @@
+clean world, true effect (simulator), ATT over the buyers, orders per user: 0.245
+clean world, naive difference in means, estimate, orders per user: 0.715
+clean world, naive difference in means, bias (estimate minus truth), orders per user: 0.470
+clean world, g-computation, linear arms, ATT, estimate, orders per user: 0.195
+clean world, g-computation, linear arms, ATT, bias (estimate minus truth), orders per user: -0.049
+clean world, inverse propensity weighting, ATT, estimate, orders per user: 0.137
+clean world, inverse propensity weighting, ATT, bias (estimate minus truth), orders per user: -0.108
+clean world, matching on the propensity score, ATT, estimate, orders per user: 0.005
+clean world, matching on the propensity score, ATT, bias (estimate minus truth), orders per user: -0.240
+clean world, g-computation, cross-fitted learners, ATT, estimate, orders per user: 0.207
+clean world, g-computation, cross-fitted learners, ATT, bias (estimate minus truth), orders per user: -0.038
+clean world, AIPW, cross-fitted learners, ATT, estimate, orders per user: 0.187
+clean world, AIPW, cross-fitted learners, ATT, bias (estimate minus truth), orders per user: -0.058
+hidden-household world, true effect (simulator), ATT over the buyers, orders per user: 0.341
+hidden-household world, naive difference in means, estimate, orders per user: 1.370
+hidden-household world, naive difference in means, bias (estimate minus truth), orders per user: 1.029
+hidden-household world, g-computation, linear arms, ATT, estimate, orders per user: 0.795
+hidden-household world, g-computation, linear arms, ATT, bias (estimate minus truth), orders per user: 0.454
+hidden-household world, inverse propensity weighting, ATT, estimate, orders per user: 0.814
+hidden-household world, inverse propensity weighting, ATT, bias (estimate minus truth), orders per user: 0.473
+hidden-household world, matching on the propensity score, ATT, estimate, orders per user: 0.689
+hidden-household world, matching on the propensity score, ATT, bias (estimate minus truth), orders per user: 0.348
+hidden-household world, g-computation, cross-fitted learners, ATT, estimate, orders per user: 0.841
+hidden-household world, g-computation, cross-fitted learners, ATT, bias (estimate minus truth), orders per user: 0.499
+hidden-household world, AIPW, cross-fitted learners, ATT, estimate, orders per user: 0.864
+hidden-household world, AIPW, cross-fitted learners, ATT, bias (estimate minus truth), orders per user: 0.522
+hidden-household world, AIPW, ATT, share of its estimate that is bias: 60.5%
+hidden world truth minus clean world truth, ATT, orders per user: 0.096
+figure: figures/bias-from-the-household.svg

@@ -1,0 +1,44 @@
+# Chapter combine-an-outcome-model-and-a-choice-model's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.g-computation]
+say = "The code fits one regression on the buyers and one on the other users, predicts every user's orders under each, and averages the predicted differences. It prints the ATT and the ATE, each with a bootstrap interval, and the simulator's truths. The ATT is {{out:g-computation:ATT, g-computation, interval}} orders per user, and the true effect over the buyers is {{out:g-computation:true effect (simulator), ATT over the buyers, orders per user}}."
+
+[examples.aipw-one-model-wrong]
+say = "The code runs three estimators of the ATE on the same data: regression, inverse probability weighting, and augmented inverse probability weighting. It runs them with both models including pre-period orders, then with the outcome model leaving them out, then with the choice model leaving them out. It prints the nine estimates and the simulator's truth, and it draws the figure. With both models including pre-period orders, AIPW gives {{out:aipw-one-model-wrong:ATE, AIPW, both models include pre-period orders, orders per user}}. With the choice model leaving pre-period orders out, IPW gives {{out:aipw-one-model-wrong:ATE, IPW, choice model leaves out pre-period orders, orders per user}}."
+
+[examples.cross-fitting-matters]
+say = "The code computes the AIPW estimate of the ATE twice, once with the nuisance models fitted on the users they score, and once cross-fitted over five folds. It prints both estimates, the difference between them, and the outcome model's R-squared on its own users, in sample and cross-fitted. The in-sample estimate is {{out:cross-fitting-matters:ATE, AIPW, nuisances fitted on the users they score, orders per user}}, and the cross-fitted estimate is {{out:cross-fitting-matters:ATE, AIPW, cross-fitted (5 folds), orders per user}}."
+
+[examples.dml-by-hand]
+say = "The code computes two double machine learning estimates by hand, on the book's shared folds: the partially linear coefficient, and the interactive estimate of the ATE. It gives each an interval from resampling the per-user scores, and it prints the simulator's truths. The partially linear coefficient is {{out:dml-by-hand:partially linear coefficient (a weighted average of effects, not the ATE), orders per user}}, and the interactive estimate of the ATE is {{out:dml-by-hand:interactive estimate of the ATE, cross-fitted, orders per user}}."
+
+[examples.dml-libraries-agree]
+say = "The code fits the partially linear model with two libraries, Econ M L's LinearDML and Double M L's DoubleMLPLR, on the same folds and learners. It prints each coefficient with its analytic interval, and it checks that the two agree. LinearDML gives {{out:dml-libraries-agree:partially linear coefficient, LinearDML (EconML), orders per user}}, and DoubleMLPLR gives {{out:dml-libraries-agree:partially linear coefficient, DoubleMLPLR (DoubleML), orders per user}}."
+
+[examples.interactive-ate-from-doubleml]
+say = "The code fits the interactive model with Double M L's DoubleMLIRM, on the same folds and learners as the hand computation. It prints the interactive estimate of the ATE with its analytic interval, and the simulator's truth. The estimate is {{out:interactive-ate-from-doubleml:interactive ATE, DoubleMLIRM (DoubleML), orders per user}}."
+
+[examples.lalonde-on-the-app]
+say = "The code compares the offer's redeemers with users who never entered the test. It prints the naive difference, three adjusted estimates, the randomised benchmark, which is the intention-to-treat effect divided by take-up, and the simulator's truths. It prints the two assumptions behind the benchmark. Take-up is {{out:lalonde-on-the-app:take-up among offered test users}}. The randomised benchmark is {{out:lalonde-on-the-app:randomised benchmark, ITT over take-up (ATT among redeemers), orders per user}}, and the cross-fitted AIPW estimate is {{out:lalonde-on-the-app:ATT among redeemers, AIPW (cross-fitted), orders per user}}."
+
+[terms]
+"e(1 − e)" = "the propensity times one minus the propensity"
+"ITT" = "I T T"
+"LinearDML" = "Linear D M L"
+"DoubleMLPLR" = "Double M L P L R"
+"DoubleMLIRM" = "Double M L I R M"
+"OLS" = "O L S"
+"HistGradientBoosting" = "Hist Gradient Boosting"
+"HistGradientBoostingRegressor" = "Hist Gradient Boosting Regressor"
+"HistGradientBoostingClassifier" = "Hist Gradient Boosting Classifier"
+
+[words]
+"Chernozhukov" = "cher-noh-ZHOO-kov"
+"Dehejia" = "deh-HAY-ah"
+"Wahba" = "WAH-bah"
+"Imbens" = "IM-bens"
+"LaLonde" = "la-LONE"
+"Xu" = "shoo"

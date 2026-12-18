@@ -1,0 +1,9 @@
+users: 20,000
+buyers (bought the pass at week 0): 5,467
+buy rate: 27.3%
+buyers, n: 5,467
+buyers, orders per user before (weeks -8 to -1): 2.74
+buyers, orders per user after (weeks 0 to 7): 2.93
+others, n: 14,533
+others, orders per user before (weeks -8 to -1): 2.05
+others, orders per user after (weeks 0 to 7): 2.22

@@ -1,0 +1,30 @@
+schema = 1
+experiment = "pass-discount-offer"
+loads_from = "scenario"
+
+# Expected values from the truth functions (lib/world.py), at ROOT_SEED. Never read by analysis.
+
+[truth.itt_offered]
+estimand = "ITT among offered (orders per user)"
+planted = "pi_i x tau_i x lambda_i, averaged over the offered test users"
+expected_value = 0.048752
+
+[truth.itt_offered_relative]
+estimand = "ITT among offered (relative)"
+planted = "pi_i x tau_i, averaged over the offered test users"
+expected_value = 0.038000
+
+[truth.att_redeemers]
+estimand = "ATT among redeemers (orders per user)"
+planted = "tau_i x lambda_i over redeemers"
+expected_value = 0.153027
+
+[truth.att_redeemers_relative]
+estimand = "ATT among redeemers (relative)"
+planted = "tau_i over redeemers, weighted by lambda_i"
+expected_value = 0.089966
+
+[truth.targeting_gain_ratio]
+estimand = "design check: CATE targeting gain / predicted-orders targeting gain at 20%"
+planted = "not an estimand; the planted per-user effect ranks the offer"
+expected_value = 1.662731

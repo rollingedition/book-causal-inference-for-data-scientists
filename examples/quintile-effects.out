@@ -1,0 +1,23 @@
+users ranked (n), the other half of the sample: 10,000
+quintile 1, users (n): 2,000
+quintile 1, predicted effect (mean), orders per user: -0.119
+quintile 1, estimated effect (doubly robust mean), orders per user: 0.060 (standard error 0.091)
+quintile 1, true effect (simulator), orders per user: 0.072
+quintile 2, users (n): 2,000
+quintile 2, predicted effect (mean), orders per user: 0.005
+quintile 2, estimated effect (doubly robust mean), orders per user: -0.105 (standard error 0.188)
+quintile 2, true effect (simulator), orders per user: 0.096
+quintile 3, users (n): 2,000
+quintile 3, predicted effect (mean), orders per user: 0.112
+quintile 3, estimated effect (doubly robust mean), orders per user: 0.367 (standard error 0.308)
+quintile 3, true effect (simulator), orders per user: 0.150
+quintile 4, users (n): 2,000
+quintile 4, predicted effect (mean), orders per user: 0.289
+quintile 4, estimated effect (doubly robust mean), orders per user: 0.288 (standard error 0.166)
+quintile 4, true effect (simulator), orders per user: 0.246
+quintile 5, users (n): 2,000
+quintile 5, predicted effect (mean), orders per user: 0.796
+quintile 5, estimated effect (doubly robust mean), orders per user: 0.247 (standard error 0.327)
+quintile 5, true effect (simulator), orders per user: 0.625
+top minus bottom quintile, estimated effect, orders per user: 0.188 (standard error 0.340)
+top minus bottom quintile, true effect (simulator), orders per user: 0.553
