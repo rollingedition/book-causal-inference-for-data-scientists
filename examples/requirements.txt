@@ -241,7 +241,7 @@ pyparsing==3.3.3
     # via
     #   matplotlib
     #   pydot
-pysyncon==1.7.0
+pysyncon==1.7.1
     # via -r requirements.in
 pytest==9.2.0
     # via -r requirements.in
