@@ -222,7 +222,7 @@ ptyprocess==0.7.0
     # via pexpect
 pure-eval==0.2.4
     # via stack-data
-pyarrow==26.0.1
+pyarrow==27.0.0
     # via -r requirements.in
 pycparser==3.12
     # via cffi
