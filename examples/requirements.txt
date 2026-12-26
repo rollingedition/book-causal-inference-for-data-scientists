@@ -30,7 +30,7 @@ colorlog==6.12.0
     # via optuna
 contourpy==1.4.0
     # via matplotlib
-cvxpy==1.9.4
+cvxpy==1.10.0
     # via dowhy
 cycler==0.12.1
     # via matplotlib
@@ -110,9 +110,9 @@ matplotlib-inline==0.2.2
     # via ipython
 momentchi2==0.1.8
     # via causal-learn
-mpmath==1.3.0
+mpmath==1.4.1
     # via sympy
-multimark==0.6.0
+multimark==0.8.0
     # via great-tables
 mypy-extensions==1.2.0
     # via linearmodels
@@ -128,7 +128,7 @@ networkx==3.7
     # via
     #   causal-learn
     #   dowhy
-nokap==0.2.0
+nokap==0.3.0
     # via great-tables
 numba==0.68.1
     # via
@@ -230,14 +230,14 @@ pydot==4.0.1
     # via causal-learn
 pyfixest==0.70.1
     # via -r requirements.in
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   ipython
     #   ipython-pygments-lexers
     #   pytest
 pyhdfe==0.2.1
     # via linearmodels
-pyparsing==3.3.3
+pyparsing==3.3.4
     # via
     #   matplotlib
     #   pydot
@@ -251,7 +251,7 @@ python-dateutil==4.0.0
     #   pandas
 python-docx==1.2.0
     # via maketables
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via optuna
 qdldl==0.1.9.post1
     # via cvxpy
@@ -291,7 +291,7 @@ scipy==1.18.1
     #   shap
     #   sparsediffpy
     #   statsmodels
-scs==3.3.2
+scs==3.4.0
     # via cvxpy
 seaborn==0.13.2
     # via
@@ -331,7 +331,7 @@ threadpoolctl==3.8.0
     # via
     #   -r requirements.in
     #   scikit-learn
-tqdm==4.70.1
+tqdm==4.70.2
     # via
     #   causal-learn
     #   dowhy
@@ -351,13 +351,13 @@ typing-extensions==4.16.0
     #   sqlalchemy
 tzdata==2026.6
     # via python-dateutil
-urllib3==2.8.0
+urllib3==2.8.1
     # via requests
 wcwidth==0.9.6
     # via prompt-toolkit
 websockets==17.4
     # via nokap
-within-py==0.4.0
+within-py==0.5.0
     # via
     #   -r requirements.in
     #   pyfixest
