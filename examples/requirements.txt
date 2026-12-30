@@ -266,7 +266,7 @@ scikit-learn==1.9.1
     #   econml
     #   scikit-uplift
     #   shap
-scikit-uplift==0.7.1
+scikit-uplift==0.8.0
     # via -r requirements.in
 scipy==1.18.1
     # via
