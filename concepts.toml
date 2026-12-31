@@ -29,6 +29,7 @@ example = "adjust-for-history"
 
 [concepts.relations]
 broader = ["estimand"]
+contrasts-with = ["average-treatment-effect-on-the-treated"]
 
 [[concepts]]
 id = "confounder"
@@ -40,6 +41,7 @@ example = "adjust-for-history"
 
 [concepts.relations]
 contrasts-with = ["collider", "mediator"]
+prerequisite-of = ["negative-control-outcome", "robustness-value", "sensitivity-bound", "e-value"]
 
 [[concepts]]
 id = "regression-adjustment"
@@ -58,12 +60,18 @@ aliases = []
 definition = "A counterfactual is an outcome under a treatment that the unit did not receive."
 section = "what-the-potential-outcomes-are"
 
+[concepts.relations]
+prerequisite-of = ["average-treatment-effect-on-the-treated"]
+
 [[concepts]]
 id = "consistency"
 term = "consistency"
 aliases = []
 definition = "Consistency says that the outcome a user has is the outcome that user would have had under the treatment they actually received."
 section = "the-assumptions-behind-an-estimate"
+
+[concepts.relations]
+prerequisite-of = ["g-computation"]
 
 [[concepts]]
 id = "sutva"
@@ -72,12 +80,18 @@ aliases = ["stable-unit-treatment-value assumption"]
 definition = "SUTVA, the stable-unit-treatment-value assumption, holds when each unit's outcome depends only on its own treatment, and each treatment has one version."
 section = "the-assumptions-behind-an-estimate"
 
+[concepts.relations]
+prerequisite-of = ["meta-learner", "difference-in-differences", "synthetic-control-gap"]
+
 [[concepts]]
 id = "exchangeability-given-covariates"
 term = "exchangeability given covariates"
 aliases = ["conditional exchangeability"]
 definition = "Exchangeability given covariates says that, among users who share the covariates, buyers and non-buyers have the same distribution of potential outcomes."
 section = "the-assumptions-behind-an-estimate"
+
+[concepts.relations]
+prerequisite-of = ["g-computation", "meta-learner"]
 
 [[concepts]]
 id = "positivity"
@@ -89,6 +103,7 @@ example = "overlap"
 
 [concepts.relations]
 measured-from = ["overlap"]
+prerequisite-of = ["g-computation", "doubly-robust-estimator"]
 
 [[concepts]]
 id = "causal-graph"
@@ -96,6 +111,9 @@ term = "causal graph"
 aliases = []
 definition = "A causal graph draws each variable as a node and each direct cause as an arrow."
 section = "confounders-colliders-and-mediators"
+
+[concepts.relations]
+prerequisite-of = ["backdoor-criterion"]
 
 [[concepts]]
 id = "path"
@@ -106,6 +124,7 @@ section = "confounders-colliders-and-mediators"
 
 [concepts.relations]
 prerequisite-of = ["d-separation"]
+part-of = ["causal-graph"]
 
 [[concepts]]
 id = "descendant"
@@ -123,6 +142,9 @@ term = "mediator"
 aliases = []
 definition = "A mediator is a variable on a directed path from the treatment to the outcome; adjusting for it takes away the part of the treatment's effect that runs through it."
 section = "confounders-colliders-and-mediators"
+
+[concepts.relations]
+broader = ["descendant"]
 
 [[concepts]]
 id = "collider"
@@ -154,6 +176,9 @@ definition = "A set of variables meets the criterion when it blocks every path f
 section = "the-backdoor-criterion"
 example = "adjustment-sets"
 
+[concepts.relations]
+prerequisite-of = ["regression-adjustment"]
+
 [[concepts]]
 id = "causal-discovery"
 term = "causal discovery"
@@ -182,6 +207,7 @@ example = "overlap"
 
 [concepts.relations]
 computed-from = ["propensity-score"]
+prerequisite-of = ["double-machine-learning"]
 
 [[concepts]]
 id = "standardised-mean-difference"
@@ -190,6 +216,9 @@ aliases = ["SMD"]
 definition = "the weighted difference of the two groups' means, divided by the pooled standard deviation of the covariate without weights"
 section = "balance-before-and-after"
 example = "balance-table"
+
+[concepts.relations]
+computed-from = ["inverse-probability-weighting"]
 
 [[concepts]]
 id = "atc"
@@ -209,6 +238,11 @@ definition = "Nearest-neighbour matching pairs each buyer with the non-buyer who
 section = "matching-for-the-att"
 example = "match-for-att"
 
+[concepts.relations]
+computed-from = ["propensity-score"]
+contrasts-with = ["inverse-probability-weighting"]
+implemented-by = ["dowhy"]
+
 [[concepts]]
 id = "inverse-probability-weighting"
 term = "inverse probability weighting"
@@ -219,6 +253,8 @@ example = "weight-for-ate"
 
 [concepts.relations]
 computed-from = ["propensity-score"]
+implemented-by = ["dowhy"]
+contrasts-with = ["g-computation"]
 
 [[concepts]]
 id = "g-computation"
@@ -230,6 +266,7 @@ example = "g-computation"
 
 [concepts.relations]
 computed-from = ["nuisance-model"]
+contrasts-with = ["regression-adjustment"]
 
 [[concepts]]
 id = "nuisance-model"
@@ -237,6 +274,9 @@ term = "nuisance model"
 aliases = []
 definition = "A nuisance model is a fitted model that an estimate needs but that is not itself the target."
 section = "doubly-robust-by-hand"
+
+[concepts.relations]
+prerequisite-of = ["doubly-robust-estimator", "cross-fitting", "orthogonal-score"]
 
 [[concepts]]
 id = "augmented-inverse-probability-weighting"
@@ -248,6 +288,7 @@ example = "aipw-one-model-wrong"
 
 [concepts.relations]
 broader = ["doubly-robust-estimator"]
+computed-from = ["nuisance-model", "propensity-score"]
 
 [[concepts]]
 id = "doubly-robust-estimator"
@@ -266,6 +307,7 @@ example = "cross-fitting-matters"
 
 [concepts.relations]
 part-of = ["double-machine-learning"]
+contrasts-with = ["https://rollingedition.com/concepts/model-evaluation/cross-validation"]
 
 [[concepts]]
 id = "double-machine-learning"
@@ -292,6 +334,10 @@ aliases = []
 definition = "The outcome is a linear function of the treatment, with coefficient θ, plus an unknown function g of the covariates."
 section = "double-machine-learning"
 
+[concepts.relations]
+contrasts-with = ["interactive-model"]
+implemented-by = ["doubleml", "econml"]
+
 [[concepts]]
 id = "interactive-model"
 term = "interactive model"
@@ -299,6 +345,9 @@ aliases = []
 definition = "which models the outcome separately for each arm"
 section = "double-machine-learning"
 example = "interactive-ate-from-doubleml"
+
+[concepts.relations]
+implemented-by = ["doubleml"]
 
 [[concepts]]
 id = "intention-to-treat-effect"
@@ -309,6 +358,8 @@ section = "hold-the-methods-to-a-randomised-benchmark"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/experimentation/intent-to-treat-estimate"]
+contrasts-with = ["average-treatment-effect-on-the-treated"]
+measured-from = ["https://rollingedition.com/concepts/experimentation/ab-test"]
 
 [[concepts]]
 id = "take-up"
@@ -333,6 +384,8 @@ section = "why-one-average-hides-who-gains"
 
 [concepts.relations]
 broader = ["estimand"]
+contrasts-with = ["average-treatment-effect"]
+prerequisite-of = ["meta-learner"]
 
 [[concepts]]
 id = "meta-learner"
@@ -374,6 +427,7 @@ example = "five-learners"
 
 [concepts.relations]
 broader = ["meta-learner"]
+computed-from = ["propensity-score"]
 
 [[concepts]]
 id = "r-learner"
@@ -385,6 +439,7 @@ example = "five-learners"
 
 [concepts.relations]
 broader = ["meta-learner"]
+computed-from = ["propensity-score"]
 
 [[concepts]]
 id = "dr-learner"
@@ -395,7 +450,8 @@ section = "meta-learners-by-hand"
 example = "five-learners"
 
 [concepts.relations]
-broader = ["meta-learner"]
+broader = ["meta-learner", "doubly-robust-estimator"]
+computed-from = ["augmented-inverse-probability-weighting"]
 
 [[concepts]]
 id = "error-per-user"
@@ -405,6 +461,10 @@ definition = "The error per user is the root mean squared error between a learne
 section = "meta-learners-by-hand"
 example = "five-learners"
 
+[concepts.relations]
+computed-from = ["meta-learner"]
+broader = ["https://rollingedition.com/concepts/model-evaluation/rmse"]
+
 [[concepts]]
 id = "causal-forest"
 term = "causal forest"
@@ -413,12 +473,19 @@ definition = "A causal forest grows many trees, each of which splits users into 
 section = "causal-forests"
 example = "causal-forest"
 
+[concepts.relations]
+contrasts-with = ["meta-learner"]
+implemented-by = ["econml"]
+
 [[concepts]]
 id = "uplift"
 term = "uplift"
 aliases = []
 definition = "A unit's uplift is the change in its outcome that the treatment causes, used to rank whom to treat."
 section = "uplift-on-the-discount-offer"
+
+[concepts.relations]
+measured-from = ["meta-learner"]
 
 [[concepts]]
 id = "qini-curve"
@@ -461,6 +528,9 @@ definition = "A refuter reruns an estimate with one thing changed and reports th
 section = "refuters-and-what-they-miss"
 example = "refuters"
 
+[concepts.relations]
+implemented-by = ["dowhy"]
+
 [[concepts]]
 id = "negative-control-outcome"
 term = "negative control outcome"
@@ -475,6 +545,9 @@ aliases = []
 definition = "the minimum strength of association that unobserved confounding would need to have, with both the treatment and the outcome, to change the research conclusions"
 section = "bound-the-bias-from-what-was-not-logged"
 
+[concepts.relations]
+contrasts-with = ["refuter"]
+
 [[concepts]]
 id = "sensitivity-bound"
 term = "sensitivity bound"
@@ -482,6 +555,10 @@ aliases = []
 definition = "The bound is the interval the partially linear estimate could move across if a confounder of the stated strength were present, with a confidence interval around that."
 section = "bound-the-bias-from-what-was-not-logged"
 applies_to = ["doubleml"]
+
+[concepts.relations]
+computed-from = ["partially-linear-model"]
+implemented-by = ["doubleml"]
 
 [[concepts]]
 id = "e-value"
@@ -497,12 +574,18 @@ aliases = []
 definition = "An instrument is a variable, assigned independently of the users, that moves whether a user buys the pass and reaches the orders only through that purchase."
 section = "compliers-always-takers-and-never-takers"
 
+[concepts.relations]
+prerequisite-of = ["exclusion-restriction", "first-stage"]
+
 [[concepts]]
 id = "first-stage"
 term = "first stage"
 aliases = []
 definition = "the difference in the share buying, messaged minus not"
 section = "wald-and-the-late"
+
+[concepts.relations]
+computed-from = ["take-up"]
 
 [[concepts]]
 id = "exclusion-restriction"
@@ -535,6 +618,7 @@ example = "who-complies"
 
 [concepts.relations]
 contrasts-with = ["always-taker", "never-taker", "defier"]
+prerequisite-of = ["late"]
 
 [[concepts]]
 id = "always-taker"
@@ -579,6 +663,8 @@ example = "wald-by-hand"
 
 [concepts.relations]
 broader = ["estimand"]
+measured-from = ["wald-ratio"]
+contrasts-with = ["average-treatment-effect"]
 
 [[concepts]]
 id = "two-stage-least-squares"
@@ -590,6 +676,7 @@ example = "two-stage-by-hand"
 
 [concepts.relations]
 computed-from = ["first-stage"]
+implemented-by = ["linearmodels"]
 
 [[concepts]]
 id = "weak-instrument"
@@ -598,6 +685,10 @@ aliases = []
 definition = "A weak instrument moves buying so little that the ratio divides a small and noisy number by another small number."
 section = "weak-instruments"
 example = "weak-message"
+
+[concepts.relations]
+broader = ["instrument"]
+measured-from = ["first-stage"]
 
 [[concepts]]
 id = "difference-in-differences"
@@ -615,7 +706,7 @@ definition = "Without the store, the treated zones' orders would have moved by t
 section = "two-groups-and-two-periods"
 
 [concepts.relations]
-prerequisite-of = ["difference-in-differences"]
+prerequisite-of = ["difference-in-differences", "group-time-effect"]
 
 [[concepts]]
 id = "no-anticipation"
@@ -625,7 +716,7 @@ definition = "no zone's orders moved before its store opened"
 section = "two-groups-and-two-periods"
 
 [concepts.relations]
-prerequisite-of = ["difference-in-differences"]
+prerequisite-of = ["difference-in-differences", "group-time-effect"]
 
 [[concepts]]
 id = "event-study"
@@ -655,6 +746,9 @@ aliases = []
 definition = "Each lead is a pre-trend: how far the treated zones' orders moved from week 43 to that week, less how far the comparison zones' orders moved."
 section = "the-event-study"
 
+[concepts.relations]
+broader = ["difference-in-differences"]
+
 [[concepts]]
 id = "lags"
 term = "lags"
@@ -673,6 +767,10 @@ definition = "The cluster-robust standard error treats each zone as one unit of 
 section = "standard-errors-by-zone"
 example = "cluster-by-zone"
 
+[concepts.relations]
+broader = ["https://rollingedition.com/concepts/experimentation/standard-error"]
+implemented-by = ["statsmodels", "pyfixest"]
+
 [[concepts]]
 id = "staggered-adoption"
 term = "staggered adoption"
@@ -689,6 +787,7 @@ section = "staggered-adoption-and-two-way-fixed-effects"
 
 [concepts.relations]
 part-of = ["staggered-adoption"]
+prerequisite-of = ["group-time-effect"]
 
 [[concepts]]
 id = "two-way-fixed-effects"
@@ -700,6 +799,8 @@ example = "twfe-against-truth"
 
 [concepts.relations]
 contrasts-with = ["group-time-effect"]
+computed-from = ["difference-in-differences"]
+implemented-by = ["pyfixest"]
 
 [[concepts]]
 id = "forbidden-comparison"
@@ -711,6 +812,7 @@ example = "twfe-decomposed"
 
 [concepts.relations]
 part-of = ["two-way-fixed-effects"]
+broader = ["difference-in-differences"]
 
 [[concepts]]
 id = "group-time-effect"
@@ -719,6 +821,9 @@ aliases = ["ATT(g, t)"]
 definition = "A group-time effect, written ATT(g, t), is the ATT for cohort g in week t: the mean, over cohort g's zones, of the orders that they placed in week t less the orders that they would have placed without the store."
 section = "group-time-effects-by-hand"
 example = "group-time-by-hand"
+
+[concepts.relations]
+broader = ["average-treatment-effect-on-the-treated"]
 
 [[concepts]]
 id = "not-yet-treated-zones"
@@ -734,6 +839,11 @@ aliases = []
 definition = "A synthetic control is a weighted average of untreated units, with non-negative weights summing to one, chosen to track the treated unit before treatment."
 section = "why-an-average-of-donors-fails"
 example = "synthetic-by-hand"
+
+[concepts.relations]
+broader = ["counterfactual"]
+contrasts-with = ["https://rollingedition.com/concepts/time-series-forecasting/forecast", "difference-in-differences"]
+implemented-by = ["pysyncon"]
 
 [[concepts]]
 id = "donor-pool"
@@ -765,6 +875,7 @@ example = "placebo-ranks"
 
 [concepts.relations]
 computed-from = ["synthetic-control"]
+broader = ["https://rollingedition.com/concepts/experimentation/permutation-test"]
 
 [[concepts]]
 id = "regression-discontinuity"
@@ -780,6 +891,11 @@ term = "effect at the line"
 aliases = []
 definition = "how much free delivery changes the share of users who return, for baskets at the line, in the free-delivery scenario only"
 section = "read-the-effect-at-a-threshold"
+
+[concepts.relations]
+broader = ["estimand"]
+measured-from = ["regression-discontinuity"]
+contrasts-with = ["average-treatment-effect"]
 
 [[concepts]]
 id = "sharp-regression-discontinuity"
@@ -800,6 +916,7 @@ section = "a-sharp-line-at-4000-cents"
 
 [concepts.relations]
 part-of = ["regression-discontinuity"]
+prerequisite-of = ["local-linear-fit"]
 
 [[concepts]]
 id = "local-linear-fit"
@@ -820,6 +937,9 @@ definition = "A bias correction subtracts an estimate of the bias from the conve
 section = "bias-corrected-estimate"
 example = "rd-bias-corrected"
 
+[concepts.relations]
+computed-from = ["local-linear-fit"]
+
 [[concepts]]
 id = "pilot-fit"
 term = "pilot fit"
@@ -839,6 +959,9 @@ definition = "Users who top up to reach the line are the book's bunchers, and th
 section = "bunching-at-the-line"
 example = "bunching"
 
+[concepts.relations]
+prerequisite-of = ["density-test"]
+
 [[concepts]]
 id = "density-test"
 term = "density test"
@@ -855,6 +978,9 @@ definition = "It excludes the units near the cutoff, repeats the estimation on t
 section = "the-donut-design"
 example = "donut"
 
+[concepts.relations]
+broader = ["regression-discontinuity"]
+
 [[concepts]]
 id = "open-path"
 term = "open path"
@@ -864,6 +990,7 @@ section = "paths-and-d-separation"
 
 [concepts.relations]
 prerequisite-of = ["d-separation"]
+broader = ["path"]
 
 [[concepts]]
 id = "blocking"
