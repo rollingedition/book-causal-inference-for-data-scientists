@@ -176,6 +176,9 @@ definition = "A set of variables meets the criterion when it blocks every path f
 section = "the-backdoor-criterion"
 example = "adjustment-sets"
 
+[concepts.relations]
+prerequisite-of = ["regression-adjustment"]
+
 [[concepts]]
 id = "causal-discovery"
 term = "causal discovery"
