@@ -12,7 +12,7 @@ example = "adjust-for-history"
 id = "average-treatment-effect-on-the-treated"
 term = "average treatment effect on the treated"
 aliases = ["ATT"]
-definition = "the mean, over the buyers, of the difference between each buyer's two potential outcomes"
+definition = "The average treatment effect on the treated (ATT) is the average effect of a treatment on those who received it: their average outcome minus what that average would have been without the treatment. It can differ from the average effect on everyone."
 section = "the-naive-difference"
 example = "adjust-for-history"
 
@@ -23,7 +23,7 @@ broader = ["estimand"]
 id = "average-treatment-effect"
 term = "average treatment effect"
 aliases = ["ATE"]
-definition = "The average treatment effect (ATE) is the mean, over every user in the logs, of the difference between each user's two potential outcomes."
+definition = "The average treatment effect (ATE) is the mean, over everyone in a population, of the difference between the outcome each would have with the treatment and the outcome they would have without it."
 section = "the-naive-difference"
 example = "adjust-for-history"
 
@@ -47,7 +47,7 @@ prerequisite-of = ["negative-control-outcome", "robustness-value", "sensitivity-
 id = "regression-adjustment"
 term = "regression adjustment"
 aliases = []
-definition = "A regression adjustment is a regression of the outcome on the treatment and on covariates measured before it, so the coefficient on the treatment compares buyers and others as if they shared those covariates, through the fitted line."
+definition = "Regression adjustment is a way to estimate a treatment's effect: fit a regression of the outcome on the treatment and on characteristics measured before it. The treatment's coefficient then compares like with like on those characteristics, which can reduce bias in observational data and noise in experiments."
 section = "one-adjustment-for-history"
 
 [concepts.relations]
@@ -67,7 +67,7 @@ prerequisite-of = ["average-treatment-effect-on-the-treated"]
 id = "consistency"
 term = "consistency"
 aliases = []
-definition = "Consistency says that the outcome a user has is the outcome that user would have had under the treatment they actually received."
+definition = "In causal inference, consistency is the assumption that someone's observed outcome is the one they would have had if assigned the treatment that they in fact received. It can fail when one name covers versions of a treatment that work differently."
 section = "the-assumptions-behind-an-estimate"
 
 [concepts.relations]
@@ -87,7 +87,7 @@ prerequisite-of = ["meta-learner", "difference-in-differences", "synthetic-contr
 id = "exchangeability-given-covariates"
 term = "exchangeability given covariates"
 aliases = ["conditional exchangeability"]
-definition = "Exchangeability given covariates says that, among users who share the covariates, buyers and non-buyers have the same distribution of potential outcomes."
+definition = "Exchangeability given covariates is the assumption that, among people with the same measured characteristics, those who got a treatment and those who didn't would have had the same distribution of outcomes if treated alike. Without it, the difference between them may come from who got the treatment, not from what it did."
 section = "the-assumptions-behind-an-estimate"
 
 [concepts.relations]
@@ -130,7 +130,7 @@ part-of = ["causal-graph"]
 id = "descendant"
 term = "descendant"
 aliases = ["descendants"]
-definition = "A variable's descendants are the variables you reach by following arrows forward from it."
+definition = "A descendant of a variable, in a causal graph, is any variable reached by following the arrows forward from it, directly or through others. It's something that the variable may affect, so controlling for a treatment's descendants can bias the estimated effect."
 section = "confounders-colliders-and-mediators"
 
 [concepts.relations]
@@ -150,7 +150,7 @@ broader = ["descendant"]
 id = "collider"
 term = "collider"
 aliases = []
-definition = "A collider is a variable on a path where two arrowheads meet."
+definition = "A collider is a variable caused by two others, so that on a path through a causal graph two arrows point into it. Controlling for it, or selecting cases by it, can make its causes look related when they aren't, or distort how they are related."
 section = "confounders-colliders-and-mediators"
 example = "collider-bias"
 
@@ -161,7 +161,7 @@ prerequisite-of = ["d-separation"]
 id = "d-separation"
 term = "d-separation"
 aliases = ["d-separated"]
-definition = "Two variables are d-separated given a set when the set blocks every path between them."
+definition = "d-separation is a property of two variables in a causal graph: a given set of other variables blocks every path between them. If the graph is right, the two are then independent once that set is held fixed."
 section = "paths-and-d-separation"
 example = "d-separation-by-hand"
 
@@ -172,7 +172,7 @@ prerequisite-of = ["backdoor-criterion"]
 id = "backdoor-criterion"
 term = "backdoor criterion"
 aliases = []
-definition = "A set of variables meets the criterion when it blocks every path from the treatment to the outcome that starts with an arrow into the treatment, and holds no descendant of the treatment."
+definition = "The backdoor criterion is a test, on a causal graph, for choosing what to control for: the variables must block every path from the treatment to the outcome that starts with an arrow into the treatment, and include nothing that the treatment affects. If the graph is right, adjusting for them removes the confounding."
 section = "the-backdoor-criterion"
 example = "adjustment-sets"
 
@@ -183,7 +183,7 @@ prerequisite-of = ["regression-adjustment"]
 id = "causal-discovery"
 term = "causal discovery"
 aliases = []
-definition = "Causal discovery learns a graph from data, rather than drawing one from knowledge of the app."
+definition = "Causal discovery is the use of algorithms to infer from data which variables cause which, with the result usually drawn as a graph of arrows between them. It rests on assumptions, often that no common cause is missing from the data, and it can leave some arrows' directions undecided."
 section = "why-discovery-is-not-here"
 
 [concepts.relations]
@@ -193,7 +193,7 @@ contrasts-with = ["causal-graph"]
 id = "propensity-score"
 term = "propensity score"
 aliases = []
-definition = "A user's propensity score is the probability that the user buys the pass, given the covariates."
+definition = "A propensity score is the probability that a person gets the treatment, given what's known about them beforehand. Matching or weighting people by it can balance the treated and untreated groups on those known characteristics, though not on anything unmeasured."
 section = "the-choice-model-by-hand"
 example = "propensity-by-hand"
 
@@ -201,7 +201,7 @@ example = "propensity-by-hand"
 id = "overlap"
 term = "overlap"
 aliases = []
-definition = "Overlap is the range of scores where buyers and other users both occur."
+definition = "Overlap, in causal inference, is the presence of both treated and untreated units with the same measured characteristics. Where it's missing there is no one comparable, so an estimate of the effect there has to extrapolate from units that differ."
 section = "overlap-and-trimming"
 example = "overlap"
 
@@ -213,7 +213,7 @@ prerequisite-of = ["double-machine-learning"]
 id = "standardised-mean-difference"
 term = "standardised mean difference"
 aliases = ["SMD"]
-definition = "the weighted difference of the two groups' means, divided by the pooled standard deviation of the covariate without weights"
+definition = "The standardised mean difference is the gap between two groups' averages on a variable, divided by the variable's standard deviation, pooled over the two groups. Having no units, it can be compared across variables, and it's used to check whether groups are alike."
 section = "balance-before-and-after"
 example = "balance-table"
 
@@ -224,7 +224,7 @@ computed-from = ["inverse-probability-weighting"]
 id = "atc"
 term = "ATC"
 aliases = ["average effect on the untreated"]
-definition = "the average effect on the untreated, who are the non-buyers"
+definition = "The ATC, the average treatment effect on the untreated (the controls), is the mean effect that a treatment would have had on the units that didn't get it. It helps answer whether to extend the treatment to them."
 section = "check-the-estimates-with-dowhy"
 
 [concepts.relations]
@@ -234,7 +234,7 @@ broader = ["estimand"]
 id = "nearest-neighbour-matching"
 term = "nearest-neighbour matching"
 aliases = ["matching"]
-definition = "Nearest-neighbour matching pairs each buyer with the non-buyer whose score is closest."
+definition = "Nearest-neighbour matching is a way to estimate a treatment's effect without an experiment. Each treated person is paired with the most similar untreated one, often by propensity score (the estimated chance of being treated), and their outcomes are compared. Differences between them that weren't measured can still bias the result."
 section = "matching-for-the-att"
 example = "match-for-att"
 
@@ -247,7 +247,7 @@ implemented-by = ["dowhy"]
 id = "inverse-probability-weighting"
 term = "inverse probability weighting"
 aliases = ["IPW"]
-definition = "Inverse probability weighting (IPW) gives each user a weight from the probability of the choice the user made."
+definition = "Inverse probability weighting (IPW) is a way to estimate a treatment's effect without an experiment. Each person is weighted by one over the probability of the treatment they got, given their measured characteristics, so that the treated and untreated groups become comparable on those characteristics."
 section = "weights-for-the-ate"
 example = "weight-for-ate"
 
@@ -282,7 +282,7 @@ prerequisite-of = ["doubly-robust-estimator", "cross-fitting", "orthogonal-score
 id = "augmented-inverse-probability-weighting"
 term = "augmented inverse probability weighting"
 aliases = ["AIPW"]
-definition = "For one user, take the outcome model's predicted orders with the pass minus its predicted orders without it, then add the user's residual from the outcome model of the user's own arm, divided by the probability of the arm that the user was in, with the sign that matches that arm."
+definition = "Augmented inverse probability weighting (AIPW) is an estimator of a treatment's average effect that combines a model of the outcome with a model of who gets treated. It takes the effect that the outcome model predicts and corrects it with that model's errors, weighted by the inverse of the treatment probabilities, so that one of the two models can be wrong if the other is right."
 section = "doubly-robust-by-hand"
 example = "aipw-one-model-wrong"
 
@@ -294,14 +294,14 @@ computed-from = ["nuisance-model", "propensity-score"]
 id = "doubly-robust-estimator"
 term = "doubly robust estimator"
 aliases = []
-definition = "An estimator that stays consistent when either of its nuisance models is right is a doubly robust estimator, provided the identifying assumptions hold and the propensity stays away from 0 and 1 (positivity and overlap)."
+definition = "A doubly robust estimator combines two models to estimate a treatment's effect: one of the outcome and one of who gets treated. Given the usual causal assumptions, it converges on the right answer as the data grow if either model is correct, so one wrong model isn't fatal."
 section = "doubly-robust-by-hand"
 
 [[concepts]]
 id = "cross-fitting"
 term = "cross-fitting"
 aliases = []
-definition = "It splits the users into folds, fits the nuisance models on all folds but one, and predicts the fold left out."
+definition = "Cross-fitting is a way to keep the overfitting of helper models out of a causal estimate: split the data into folds, fit the models on all folds but one, predict the one left out, and repeat for each fold. Each row's prediction then comes from models that never saw it."
 section = "why-fitting-and-estimating-on-the-same-users-biases"
 example = "cross-fitting-matters"
 
@@ -313,7 +313,7 @@ contrasts-with = ["https://rollingedition.com/concepts/model-evaluation/cross-va
 id = "double-machine-learning"
 term = "double machine learning"
 aliases = ["DML"]
-definition = "Double machine learning (DML) is cross-fitted estimation built on an orthogonal score: a score whose expected value does not move to first order when the nuisance predictions are slightly wrong."
+definition = "Double machine learning (DML) is a method for estimating a treatment's effect when machine-learning models do the adjusting for covariates. The models predict the treatment and the outcome for data they weren't trained on, and both predictions go into the estimate, so that a small error in either does little harm."
 section = "double-machine-learning"
 example = "dml-by-hand"
 
@@ -321,7 +321,7 @@ example = "dml-by-hand"
 id = "orthogonal-score"
 term = "orthogonal score"
 aliases = []
-definition = "a score whose expected value does not move to first order when the nuisance predictions are slightly wrong"
+definition = "In double machine learning, an orthogonal score is an estimating formula built so that small errors in the supporting models, which predict treatment and outcome, barely change the effect estimate. That lets the supporting models be flexible ones without adding much bias."
 section = "double-machine-learning"
 
 [concepts.relations]
@@ -342,7 +342,7 @@ implemented-by = ["doubleml", "econml"]
 id = "interactive-model"
 term = "interactive model"
 aliases = []
-definition = "which models the outcome separately for each arm"
+definition = "An interactive model, or interactive regression model, in causal inference, predicts the outcome separately for treated and untreated units, so the treatment's effect can differ from unit to unit. The simpler partially linear model adds the same effect for everyone."
 section = "double-machine-learning"
 example = "interactive-ate-from-doubleml"
 
@@ -391,7 +391,7 @@ prerequisite-of = ["meta-learner"]
 id = "meta-learner"
 term = "meta-learner"
 aliases = []
-definition = "A meta-learner builds a CATE estimate out of ordinary prediction models."
+definition = "A meta-learner, in causal inference, is a recipe for using ordinary prediction models to estimate how a treatment's effect differs between people. The recipe is fixed, and any prediction model can be put into it, such as a linear regression or boosted trees."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -399,7 +399,7 @@ example = "five-learners"
 id = "s-learner"
 term = "S-learner"
 aliases = []
-definition = "The S-learner fits one model to all users with the pass as an ordinary feature, and reads each user's effect as the difference in predictions with the pass switched."
+definition = "The S-learner is a way to estimate, with a single prediction model, how a treatment's effect varies between people. The treatment is one of the model's inputs, and a person's estimated effect is the model's prediction with the treatment switched on minus its prediction with it switched off."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -410,7 +410,7 @@ broader = ["meta-learner"]
 id = "t-learner"
 term = "T-learner"
 aliases = []
-definition = "The T-learner fits one model for the buyers and another for the others, and takes their difference."
+definition = "The T-learner fits two prediction models, one to the treated and one to the untreated, to estimate how a treatment's effect varies between people. A person's estimated effect is the difference between the two models' predictions for them."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -421,7 +421,7 @@ broader = ["meta-learner"]
 id = "x-learner"
 term = "X-learner"
 aliases = []
-definition = "The X-learner imputes each user's effect from the other arm's model, fits a model to those imputed effects in each arm, and combines the two."
+definition = "The X-learner estimates how a treatment's effect varies between people by filling in the outcomes that nobody observed. It predicts what each group would have had under the other treatment, fits a model to the resulting effects in each group, and combines the two models. It suits groups of unequal size."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -433,7 +433,7 @@ computed-from = ["propensity-score"]
 id = "r-learner"
 term = "R-learner"
 aliases = []
-definition = "The R-learner works with residuals, in two steps from Nie and Wager (2021): the first predicts the outcome and the pass choice, as chapter 3 did for the choice, and the second fits the effect to what those predictions leave over."
+definition = "The R-learner is a method for estimating how a treatment's effect varies from person to person. It first predicts the outcome and the treatment from each person's traits, then fits the effect to what those predictions leave unexplained."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -445,7 +445,7 @@ computed-from = ["propensity-score"]
 id = "dr-learner"
 term = "DR-learner"
 aliases = []
-definition = "The DR-learner is a two-stage doubly robust estimator."
+definition = "The DR-learner, short for doubly robust learner, is a method for estimating how a treatment's effect varies between people. It models both the outcome and the chance of treatment, combines them into an effect score for each person, then fits a model to those scores."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -457,7 +457,7 @@ computed-from = ["augmented-inverse-probability-weighting"]
 id = "error-per-user"
 term = "error per user"
 aliases = []
-definition = "The error per user is the root mean squared error between a learner's estimate and the simulator's true effect, averaged over users."
+definition = "In this book, the error per user is how far a model's estimates of each person's treatment effect are from the true effects, summarised as a root mean squared error. It needs simulated data, because real data never shows both outcomes for one person."
 section = "meta-learners-by-hand"
 example = "five-learners"
 
@@ -469,7 +469,7 @@ broader = ["https://rollingedition.com/concepts/model-evaluation/rmse"]
 id = "causal-forest"
 term = "causal forest"
 aliases = []
-definition = "A causal forest grows many trees, each of which splits users into groups by covariates, and averages their effects."
+definition = "A causal forest is a random forest adapted to estimate treatment effects. Its trees split people into groups whose effects differ, and together they estimate how the effect varies with a person's characteristics."
 section = "causal-forests"
 example = "causal-forest"
 
@@ -491,7 +491,7 @@ measured-from = ["meta-learner"]
 id = "qini-curve"
 term = "Qini curve"
 aliases = []
-definition = "A Qini curve plots the orders gained against the share of test users offered."
+definition = "A Qini curve is a chart for judging uplift models, which rank people by how much a treatment is predicted to change their outcome. It plots the extra outcomes gained against the share of people treated, highest predicted effect first; a better ranking's curve tends to climb faster at the start."
 section = "uplift-on-the-discount-offer"
 example = "qini-by-hand"
 
@@ -502,7 +502,7 @@ computed-from = ["uplift"]
 id = "qini-area"
 term = "Qini area"
 aliases = []
-definition = "The Qini area is the area under that curve, measured against offering in a random order."
+definition = "The Qini area is a score for how well a model ranks people by how much a treatment will change their outcome. It's the area between the Qini curve, which plots the extra outcomes gained by treating people in that order, and the line for treating them in random order."
 section = "uplift-on-the-discount-offer"
 example = "qini-by-hand"
 
@@ -513,7 +513,7 @@ computed-from = ["qini-curve"]
 id = "gain-at-the-budget"
 term = "gain at the budget"
 aliases = []
-definition = "the budget times the difference in mean orders between the offered and held-out users among the users it picks"
+definition = "In this book, the gain at the budget is the total extra outcome from treating only as many people as the budget allows, those that a ranking puts first, compared with treating none of them."
 section = "offering-to-twenty-percent"
 example = "offer-budget"
 
@@ -524,7 +524,7 @@ computed-from = ["qini-curve"]
 id = "refuter"
 term = "refuter"
 aliases = []
-definition = "A refuter reruns an estimate with one thing changed and reports the new value."
+definition = "A refuter is a check on a causal estimate: it reruns the analysis with one thing changed, such as swapping the treatment for random values, and compares the results. An estimate that doesn't react as it should is suspect, but one that does can still be wrong."
 section = "refuters-and-what-they-miss"
 example = "refuters"
 
@@ -552,7 +552,7 @@ contrasts-with = ["refuter"]
 id = "sensitivity-bound"
 term = "sensitivity bound"
 aliases = []
-definition = "The bound is the interval the partially linear estimate could move across if a confounder of the stated strength were present, with a confidence interval around that."
+definition = "A sensitivity bound is the range that a causal estimate could move across if an unmeasured common cause of the treatment and the outcome had a given strength. If the range stays away from zero, a cause of that strength couldn't by itself account for the whole estimate."
 section = "bound-the-bias-from-what-was-not-logged"
 applies_to = ["doubleml"]
 
@@ -571,7 +571,7 @@ section = "bound-the-bias-from-what-was-not-logged"
 id = "instrument"
 term = "instrument"
 aliases = []
-definition = "An instrument is a variable, assigned independently of the users, that moves whether a user buys the pass and reaches the orders only through that purchase."
+definition = "An instrument, in causal inference, is a variable that changes who gets a treatment, affects the outcome only through that treatment, and shares no causes with the outcome. It allows an effect to be estimated even when some confounders weren't measured, though usually only for the people whose treatment it changes."
 section = "compliers-always-takers-and-never-takers"
 
 [concepts.relations]
@@ -581,7 +581,7 @@ prerequisite-of = ["exclusion-restriction", "first-stage"]
 id = "first-stage"
 term = "first stage"
 aliases = []
-definition = "the difference in the share buying, messaged minus not"
+definition = "The first stage, in an instrumental variable analysis, is the effect of the instrument on the treatment that people take, such as how far an invitation raises sign-ups. If it's small compared with its own uncertainty, the instrument is weak and the final estimate is unreliable."
 section = "wald-and-the-late"
 
 [concepts.relations]
@@ -602,7 +602,7 @@ prerequisite-of = ["late"]
 id = "monotonicity"
 term = "monotonicity"
 aliases = []
-definition = "And no user may buy the pass only because they were left out, which is monotonicity."
+definition = "Monotonicity, in an analysis with an instrument such as a random invitation, is the assumption that the instrument never pushes anyone the opposite way: nobody takes the treatment only because they weren't invited. Without it, the estimated effect is hard to interpret."
 section = "compliers-always-takers-and-never-takers"
 
 [concepts.relations]
@@ -612,7 +612,7 @@ prerequisite-of = ["late"]
 id = "complier"
 term = "complier"
 aliases = []
-definition = "A complier buys if messaged and not otherwise."
+definition = "A complier is someone who would take a treatment if assigned to it, or encouraged to, and wouldn't otherwise. When people can ignore their assignment, an experiment can usually measure the treatment's effect only for this group."
 section = "compliers-always-takers-and-never-takers"
 example = "who-complies"
 
@@ -624,28 +624,28 @@ prerequisite-of = ["late"]
 id = "always-taker"
 term = "always-taker"
 aliases = []
-definition = "An always-taker buys either way."
+definition = "An always-taker, in causal inference, is someone who takes the treatment whether or not they're assigned or encouraged to. Encouragement doesn't change what they do, so a study based on it can't measure the treatment's effect on them."
 section = "compliers-always-takers-and-never-takers"
 
 [[concepts]]
 id = "never-taker"
 term = "never-taker"
 aliases = []
-definition = "A never-taker does not buy either way."
+definition = "A never-taker, in an instrumental variable study, is someone who wouldn't take the treatment whether or not they were encouraged or assigned to. They never show an outcome with the treatment, so the study can't say what it would do for them."
 section = "compliers-always-takers-and-never-takers"
 
 [[concepts]]
 id = "defier"
 term = "defier"
 aliases = []
-definition = "A defier buys only if left out, so it does not buy if messaged, and monotonicity rules defiers out."
+definition = "A defier is someone who would do the opposite of their assignment, taking the treatment only if not assigned to it. Many analyses of experiments with imperfect compliance assume there are none, an assumption called monotonicity."
 section = "compliers-always-takers-and-never-takers"
 
 [[concepts]]
 id = "wald-ratio"
 term = "Wald ratio"
 aliases = []
-definition = "Dividing one by the other gives the Wald ratio."
+definition = "The Wald ratio is the difference that an instrument, such as a random invitation, makes to the outcome, divided by the difference that it makes to who gets treated. If the instrument pushes nobody the opposite way, the ratio estimates the treatment's effect on the people it moved to take it."
 section = "wald-and-the-late"
 formula = "Wald ratio = (mean orders, messaged minus not) / (share buying, messaged minus not)"
 example = "wald-by-hand"
@@ -657,7 +657,7 @@ computed-from = ["intention-to-treat-effect", "first-stage"]
 id = "late"
 term = "LATE"
 aliases = ["local average treatment effect"]
-definition = "the average, over compliers, of how much buying the pass changes their orders"
+definition = "The LATE, the local average treatment effect, is the average effect of a treatment on compliers, the people who take it if assigned to it and not otherwise. It is what an instrumental variable analysis estimates when its assumptions hold, and it can differ from the average effect on everyone."
 section = "wald-and-the-late"
 example = "wald-by-hand"
 
@@ -670,7 +670,7 @@ contrasts-with = ["average-treatment-effect"]
 id = "two-stage-least-squares"
 term = "two-stage least squares"
 aliases = ["2SLS"]
-definition = "Two-stage least squares (2SLS) does the Wald calculation with regression."
+definition = "Two-stage least squares (2SLS) is a regression method for estimating an effect using an instrument: something that shifts the treatment, affects the outcome in no other way and shares no causes with it. It first predicts the treatment from the instrument, then regresses the outcome on that prediction."
 section = "two-stage-least-squares"
 example = "two-stage-by-hand"
 
@@ -682,7 +682,7 @@ implemented-by = ["linearmodels"]
 id = "weak-instrument"
 term = "weak instrument"
 aliases = []
-definition = "A weak instrument moves buying so little that the ratio divides a small and noisy number by another small number."
+definition = "A weak instrument is an instrumental variable that changes who gets the treatment so little that the change is hard to tell from noise. The estimate divides by that small change, so it becomes unstable and can be badly biased, even with a lot of data."
 section = "weak-instruments"
 example = "weak-message"
 
@@ -694,7 +694,7 @@ measured-from = ["first-stage"]
 id = "difference-in-differences"
 term = "difference in differences"
 aliases = ["DiD", "2 by 2"]
-definition = "the change in the treated zones' orders, less the change in the comparison zones' orders"
+definition = "Difference in differences (DiD) is a way to estimate an effect without a randomised test: take the change over time in the treated group and subtract the change in an untreated group. It assumes that both would have changed alike without the treatment."
 section = "two-groups-and-two-periods"
 example = "two-by-two"
 
@@ -702,7 +702,7 @@ example = "two-by-two"
 id = "parallel-trends"
 term = "parallel trends"
 aliases = []
-definition = "Without the store, the treated zones' orders would have moved by the same amount as the comparison zones' orders"
+definition = "Parallel trends is the assumption that, without the treatment, the treated and comparison groups' outcomes would have changed by the same amount on average. Difference in differences relies on it to read the extra change as the effect."
 section = "two-groups-and-two-periods"
 
 [concepts.relations]
@@ -712,7 +712,7 @@ prerequisite-of = ["difference-in-differences", "group-time-effect"]
 id = "no-anticipation"
 term = "no anticipation"
 aliases = []
-definition = "no zone's orders moved before its store opened"
+definition = "No anticipation is the assumption, in before-and-after comparisons, that a treatment changes nothing before it starts. If people react early, for example to an announcement, the earlier period is no longer a clean baseline."
 section = "two-groups-and-two-periods"
 
 [concepts.relations]
@@ -722,7 +722,7 @@ prerequisite-of = ["difference-in-differences", "group-time-effect"]
 id = "event-study"
 term = "event study"
 aliases = []
-definition = "An event study repeats the 2 by 2 for each week relative to the opening, against the same comparison zones."
+definition = "An event study, in causal inference, estimates the gap between treated and untreated units separately for each period before and after a treatment starts, measured from one baseline period. Gaps near zero before the start support the comparison without proving it, and the gaps after it trace the effect over time."
 section = "the-event-study"
 example = "event-study"
 
@@ -733,7 +733,7 @@ computed-from = ["difference-in-differences"]
 id = "leads"
 term = "leads"
 aliases = []
-definition = "The leads are the event times before the opening."
+definition = "Leads, in an event study, are the periods before a treatment starts, each with its own estimate of how the gap between the treated and comparison groups differs from a baseline period. Those estimates should be near zero; if they aren't, the groups may already have been moving apart before the treatment."
 section = "the-event-study"
 
 [concepts.relations]
@@ -743,7 +743,7 @@ part-of = ["event-study"]
 id = "pre-trend"
 term = "pre-trend"
 aliases = []
-definition = "Each lead is a pre-trend: how far the treated zones' orders moved from week 43 to that week, less how far the comparison zones' orders moved."
+definition = "A pre-trend is a difference in how the treated and comparison groups were already changing before the treatment began. Finding one casts doubt on a difference-in-differences estimate, which assumes the two would have moved together without the treatment."
 section = "the-event-study"
 
 [concepts.relations]
@@ -753,7 +753,7 @@ broader = ["difference-in-differences"]
 id = "lags"
 term = "lags"
 aliases = []
-definition = "The lags are event time 0 and the event times after it."
+definition = "In an event study, lags are the periods from the moment a treatment starts onward, each with its own estimated effect. They show how the effect grows or fades, while the leads, the periods before, check for earlier differences."
 section = "the-event-study"
 
 [concepts.relations]
@@ -763,7 +763,7 @@ part-of = ["event-study"]
 id = "cluster-robust-standard-error"
 term = "cluster-robust standard error"
 aliases = []
-definition = "The cluster-robust standard error treats each zone as one unit of noise, because the store is assigned to whole zones."
+definition = "A cluster-robust standard error is a standard error that allows for observations in the same group, such as customers in one city, moving together. An ordinary one treats every row as independent, so it's usually too small when whole groups are treated."
 section = "standard-errors-by-zone"
 example = "cluster-by-zone"
 
@@ -775,14 +775,14 @@ implemented-by = ["statsmodels", "pyfixest"]
 id = "staggered-adoption"
 term = "staggered adoption"
 aliases = []
-definition = "Zones that open in different weeks make a staggered adoption design."
+definition = "Staggered adoption is a rollout in which groups get the same change at different times. Groups that don't have it yet can serve as the comparison for those that do."
 section = "staggered-adoption-and-two-way-fixed-effects"
 
 [[concepts]]
 id = "cohort"
 term = "cohort"
 aliases = []
-definition = "A cohort is the set of zones that open in the same week."
+definition = "A cohort is a group of units, such as people, shops or regions, that start something in the same period. In a rollout done in stages, it's the group that first gets the treatment at the same time."
 section = "staggered-adoption-and-two-way-fixed-effects"
 
 [concepts.relations]
@@ -793,7 +793,7 @@ prerequisite-of = ["group-time-effect"]
 id = "two-way-fixed-effects"
 term = "two-way fixed effects"
 aliases = ["TWFE"]
-definition = "orders on zone effects, week effects and an indicator that is 1 for a zone-week from its opening week on"
+definition = "Two-way fixed effects (TWFE) is a regression for repeated measurements of the same units that gives each unit and each period its own constant, plus a term for being treated. It can mislead when units start treatment at different times and effects vary."
 section = "staggered-adoption-and-two-way-fixed-effects"
 example = "twfe-against-truth"
 
@@ -806,7 +806,7 @@ implemented-by = ["pyfixest"]
 id = "forbidden-comparison"
 term = "forbidden comparison"
 aliases = []
-definition = "a 2 by 2 whose control group is already treated in both windows"
+definition = "A forbidden comparison, in difference in differences with groups treated at different times, is one that uses an already treated group as the control. If the effect on that group is still growing, the growth is subtracted as if it were the normal trend, which biases the estimate."
 section = "the-comparisons-inside-twfe"
 example = "twfe-decomposed"
 
@@ -818,7 +818,7 @@ broader = ["difference-in-differences"]
 id = "group-time-effect"
 term = "group-time effect"
 aliases = ["ATT(g, t)"]
-definition = "A group-time effect, written ATT(g, t), is the ATT for cohort g in week t: the mean, over cohort g's zones, of the orders that they placed in week t less the orders that they would have placed without the store."
+definition = "A group-time effect, written ATT(g, t), is the average effect of a treatment in period t on the units first treated in period g. Estimating each one separately, against units still untreated, avoids using early starters as the comparison for late ones."
 section = "group-time-effects-by-hand"
 example = "group-time-by-hand"
 
@@ -829,7 +829,7 @@ broader = ["average-treatment-effect-on-the-treated"]
 id = "not-yet-treated-zones"
 term = "not-yet-treated zones"
 aliases = []
-definition = "zones of later cohorts that are still closed in week t"
+definition = "Not-yet-treated zones, or more generally not-yet-treated units, are areas that will get a change later but haven't had it yet. When a change is rolled out in stages, they can serve as the comparison group for the units that already have it."
 section = "group-time-effects-by-hand"
 
 [[concepts]]
@@ -849,7 +849,7 @@ implemented-by = ["pysyncon"]
 id = "donor-pool"
 term = "donor pool"
 aliases = []
-definition = "The untreated units it draws on are the donor pool."
+definition = "A donor pool is the set of untreated units, such as regions without a new policy, that the synthetic control method can combine into a comparison for the treated one. Units that the treatment also touched have to be left out."
 section = "why-an-average-of-donors-fails"
 
 [concepts.relations]
@@ -859,7 +859,7 @@ part-of = ["synthetic-control"]
 id = "synthetic-control-gap"
 term = "synthetic control gap"
 aliases = []
-definition = "the gap is the pilot's orders less its synthetic control's orders after the store opens"
+definition = "A synthetic control gap is the difference, in each period, between a treated unit's outcome and that of its synthetic control, a weighted mix of untreated units. If the two moved together before the treatment, the gap after it starts is the estimate of the effect."
 section = "why-an-average-of-donors-fails"
 
 [concepts.relations]
@@ -869,7 +869,7 @@ computed-from = ["synthetic-control"]
 id = "placebo-test"
 term = "placebo test"
 aliases = []
-definition = "It treats each donor in turn as if it had opened in week 40, builds that donor's synthetic control from the other units, and divides the donor's post-period RMSPE by its pre-period RMSPE."
+definition = "A placebo test is a check that repeats a causal analysis where no effect should exist, such as on places or dates that had no treatment. If it finds effects as large as the real one, the real result may come from chance or from the method, not the treatment."
 section = "placebo-zones-and-rank"
 example = "placebo-ranks"
 
@@ -889,7 +889,7 @@ example = "rd-by-hand"
 id = "effect-at-the-line"
 term = "effect at the line"
 aliases = []
-definition = "how much free delivery changes the share of users who return, for baskets at the line, in the free-delivery scenario only"
+definition = "In this book, the effect at the line is the average effect of a treatment on cases right at the cutoff that determines who gets it, which is what a regression discontinuity design estimates."
 section = "read-the-effect-at-a-threshold"
 
 [concepts.relations]
@@ -901,7 +901,7 @@ contrasts-with = ["average-treatment-effect"]
 id = "sharp-regression-discontinuity"
 term = "sharp regression discontinuity"
 aliases = ["sharp"]
-definition = "every user at or above it gets free delivery, and no user under it does"
+definition = "A sharp regression discontinuity is a study design for a treatment that a cutoff on some score decides alone: everyone on one side gets it and no one on the other does. Comparing cases on the two sides, right at the cutoff, estimates the effect there."
 section = "a-sharp-line-at-4000-cents"
 
 [concepts.relations]
@@ -911,7 +911,7 @@ broader = ["regression-discontinuity"]
 id = "bandwidth"
 term = "bandwidth"
 aliases = []
-definition = "a distance in cents on each side"
+definition = "In a regression discontinuity study, the bandwidth is how far from the cutoff, on each side, an observation may lie and still be used. A narrow one compares more similar cases, and a wide one uses more data."
 section = "a-sharp-line-at-4000-cents"
 
 [concepts.relations]
@@ -922,7 +922,7 @@ prerequisite-of = ["local-linear-fit"]
 id = "local-linear-fit"
 term = "local linear fit"
 aliases = []
-definition = "local, because only the users inside the bandwidth count, and linear, because the fit is a line"
+definition = "A local linear fit is a straight line fitted only to the data near a point of interest, often with more weight on the closer points. Regression discontinuity designs fit one on each side of a cutoff and compare them there."
 section = "a-sharp-line-at-4000-cents"
 example = "rd-by-hand"
 
@@ -944,7 +944,7 @@ computed-from = ["local-linear-fit"]
 id = "pilot-fit"
 term = "pilot fit"
 aliases = []
-definition = "a quadratic, one order higher than the straight line, fitted on each side with its own bandwidth"
+definition = "In this book, a pilot fit is an extra curve fitted near the cutoff of a regression discontinuity study, one degree more flexible than the main line. It estimates how far that line is off at the cutoff, so that the result can be corrected."
 section = "bias-corrected-estimate"
 example = "rd-bias-corrected"
 
@@ -955,7 +955,7 @@ part-of = ["bias-correction"]
 id = "buncher"
 term = "buncher"
 aliases = ["bunchers"]
-definition = "Users who top up to reach the line are the book's bunchers, and their top-ups leave fewer baskets under the line and more over it."
+definition = "In this book, a buncher is someone who changes their behaviour to land barely on one side of a cutoff, such as adding an item to reach free delivery. Bunchers make the people on the two sides harder to compare."
 section = "bunching-at-the-line"
 example = "bunching"
 
@@ -966,7 +966,7 @@ prerequisite-of = ["density-test"]
 id = "density-test"
 term = "density test"
 aliases = []
-definition = "The density test looks for that pile-up as a jump in the density of the running variable at the line."
+definition = "A density test, in a regression discontinuity study, checks whether unusually many units sit right on one side of the cutoff that determines treatment. A jump in the count there suggests that people moved themselves across it, so the two sides may not be comparable."
 section = "bunching-at-the-line"
 example = "bunching"
 
@@ -974,7 +974,7 @@ example = "bunching"
 id = "donut-design"
 term = "donut design"
 aliases = ["donut"]
-definition = "It excludes the units near the cutoff, repeats the estimation on the rest, and uses the result as a sensitivity check even when no manipulation is suspected"
+definition = "A donut design is a check on a regression discontinuity, which compares units on either side of a cutoff. It drops the units closest to the cutoff, where people may have manipulated their position, and estimates again to see whether the result holds."
 section = "the-donut-design"
 example = "donut"
 
@@ -985,7 +985,7 @@ broader = ["regression-discontinuity"]
 id = "open-path"
 term = "open path"
 aliases = ["blocked path"]
-definition = "A path is open when it can carry association from one end to the other, and blocked when it cannot."
+definition = "An open path is a route along the arrows of a causal graph, whichever way they point, through which two variables can be statistically related; a blocked path carries no such link. To read their relation as the effect of one on the other, every open path that isn't part of that effect has to be blocked."
 section = "paths-and-d-separation"
 
 [concepts.relations]
@@ -996,7 +996,7 @@ broader = ["path"]
 id = "blocking"
 term = "blocking"
 aliases = []
-definition = "A set of variables blocks a path if it contains a non-collider on the path, or if the path contains a collider that is outside the set and has no descendant in it."
+definition = "Blocking a path in a causal graph means stopping it from carrying association between its two ends. Adjusting for a variable on the path blocks it, except at a collider, where two arrows meet: there the path is already blocked, and adjusting can open it."
 section = "paths-and-d-separation"
 
 [concepts.relations]
@@ -1016,7 +1016,7 @@ contrasts-with = ["backdoor-criterion"]
 id = "imputation-estimator"
 term = "imputation estimator"
 aliases = []
-definition = "impute what each treated zone-week would have had without the store, take the difference as that zone-week's effect, and form a weighted sum of those effects"
+definition = "An imputation estimator is a way to estimate a treatment's effect: use untreated data to predict what each treated unit would have had without the treatment. The gap between actual and predicted estimates that unit's effect, if the untreated pattern would have held for it, and the gaps are averaged."
 section = "imputation-estimator"
 
 [concepts.relations]
