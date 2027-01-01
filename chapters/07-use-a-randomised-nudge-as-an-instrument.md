@@ -12,7 +12,9 @@ An **instrument**, in causal inference, is a variable that changes who gets a tr
 
 The draw is the reason the instrument is useful. Buying the pass is tangled up with the household, but whether a user was messaged is not. What the message can do, though, is limited by who responds to it, so the first question is how many users it moves.
 
-Four conditions carry the design. The message must move buying, which the [first stage](#wald-and-the-late) measures and the logs can check. The draw must be unrelated to the users, the exchangeability that [chapter 2](#the-assumptions-behind-an-estimate) sets out, applied to the message, and the draw itself secures it. The **exclusion restriction** (exclusion, for short) holds when the instrument affects the outcome only through the treatment.
+Four conditions carry the design. The message must move buying, which the [first stage](#wald-and-the-late) measures and the logs can check. The draw must be unrelated to the users, the exchangeability that [chapter 2](#the-assumptions-behind-an-estimate) sets out, applied to the message, and the draw itself secures it.
+
+The **exclusion restriction** (exclusion, for short), in an analysis that uses an instrument such as a random invitation, is the assumption that the instrument affects the outcome only through the treatment. If it also works in another way, that extra effect is wrongly credited to the treatment. Here it says that the message changes orders only by getting users to buy the pass.
 
 The fourth condition is about direction. **Monotonicity**, in an analysis with an instrument such as a random invitation, is the assumption that the instrument never pushes anyone the opposite way: nobody takes the treatment only because they weren't invited. Without it, the estimated effect is hard to interpret. Here it says that no user buys the pass only because they were left out.
 
@@ -32,7 +34,7 @@ About a quarter of the users are compliers: {{out:who-complies:compliers, plante
 
 ## Wald and the LATE {#wald-and-the-late}
 
-Two comparisons between messaged and unmessaged users are clean, because the draw made the groups alike. The first is the [intention-to-treat effect (ITT)](#hold-the-methods-to-a-randomised-benchmark): the mean orders of messaged users minus the mean for the rest. It counts every user the message reached, including the always-takers and never-takers, whose buying the message did not change. So it equals the share the message moved, times what those users added, averaged over all users in the test.
+Two comparisons between messaged and unmessaged users are clean, because the draw made the groups alike. The first estimates the [intention-to-treat effect (ITT)](#hold-the-methods-to-a-randomised-benchmark): the mean orders of messaged users minus the mean for the rest. It counts every user the message reached, including the always-takers and never-takers, whose buying the message did not change. So it equals the share the message moved, times what those users added, averaged over all users in the test.
 
 The second is the difference in who buys. The first stage, in an instrumental variable analysis, is the effect of the instrument on the treatment that people take, such as how far an invitation raises sign-ups. If it's small compared with its own uncertainty, the instrument is [weak](#weak-instruments) and the final estimate is unreliable. Here it is the difference in the share buying, messaged minus not. Among messaged users that share is their take-up, in [chapter 4's](#hold-the-methods-to-a-randomised-benchmark) sense, but unlike chapter 4's offer the pass can be bought without the message, so the first stage subtracts the share who bought anyway.
 

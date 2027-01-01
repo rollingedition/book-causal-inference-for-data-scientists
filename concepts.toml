@@ -4,7 +4,7 @@ context = "causal-inference"
 id = "estimand"
 term = "estimand"
 aliases = []
-definition = "An estimand is the quantity a question is about, named before any data is read."
+definition = "An estimand is the exact quantity that a study sets out to learn, such as a drug's average effect on the people who took it. It's named before any data are read, and it isn't the estimate, which is the number that the data give for it."
 section = "the-naive-difference"
 example = "adjust-for-history"
 
@@ -35,7 +35,7 @@ contrasts-with = ["average-treatment-effect-on-the-treated"]
 id = "confounder"
 term = "confounder"
 aliases = []
-definition = "A confounder is a variable that affects both who gets the treatment and the outcome."
+definition = "A confounder is a variable that affects both who gets a treatment and the outcome, such as how ill people were to begin with. Unless the comparison allows for it, its effect gets mixed up with the treatment's."
 section = "the-gap-before-the-pass"
 example = "adjust-for-history"
 
@@ -57,7 +57,7 @@ close-to = ["https://rollingedition.com/concepts/experimentation/regression-adju
 id = "counterfactual"
 term = "counterfactual"
 aliases = []
-definition = "A counterfactual is an outcome under a treatment that the unit did not receive."
+definition = "A counterfactual is the outcome that a person, or any other unit, would have had under a treatment they didn't get, such as how a patient would have done without the drug they took. It's never observed, so estimating it takes assumptions."
 section = "what-the-potential-outcomes-are"
 
 [concepts.relations]
@@ -77,7 +77,7 @@ prerequisite-of = ["g-computation"]
 id = "sutva"
 term = "SUTVA"
 aliases = ["stable-unit-treatment-value assumption"]
-definition = "SUTVA, the stable-unit-treatment-value assumption, holds when each unit's outcome depends only on its own treatment, and each treatment has one version."
+definition = "SUTVA, the stable-unit-treatment-value assumption, states that no person's outcome depends on anyone else's treatment, and that the treatment is the same for everyone who gets it. It fails when people affect one another, as when one person's vaccine also protects their neighbours."
 section = "the-assumptions-behind-an-estimate"
 
 [concepts.relations]
@@ -97,7 +97,7 @@ prerequisite-of = ["g-computation", "meta-learner"]
 id = "positivity"
 term = "positivity"
 aliases = []
-definition = "Positivity holds when every kind of unit has some chance of each treatment."
+definition = "Positivity is the assumption that people of every kind, as described by their measured characteristics, have some chance of getting each treatment. Where one kind always gets a treatment, or never does, the data hold nobody like them to compare them with."
 section = "the-assumptions-behind-an-estimate"
 example = "overlap"
 
@@ -109,7 +109,7 @@ prerequisite-of = ["g-computation", "doubly-robust-estimator"]
 id = "causal-graph"
 term = "causal graph"
 aliases = []
-definition = "A causal graph draws each variable as a node and each direct cause as an arrow."
+definition = "A causal graph is a diagram of what causes what: each variable is a node, and an arrow runs from each direct cause to its effect. It states an analyst's assumptions, and shows which variables to adjust for when estimating an effect."
 section = "confounders-colliders-and-mediators"
 
 [concepts.relations]
@@ -119,7 +119,7 @@ prerequisite-of = ["backdoor-criterion"]
 id = "path"
 term = "path"
 aliases = []
-definition = "A path between two variables is a chain of arrows that connects them, read in either direction."
+definition = "A path, in a causal graph, is a chain of arrows that connects two variables, whichever way each arrow points. A path that runs forward from cause to effect carries some or all of that effect, and any other can carry an association that isn't an effect."
 section = "confounders-colliders-and-mediators"
 
 [concepts.relations]
@@ -140,7 +140,7 @@ prerequisite-of = ["backdoor-criterion"]
 id = "mediator"
 term = "mediator"
 aliases = []
-definition = "A mediator is a variable on a directed path from the treatment to the outcome; adjusting for it takes away the part of the treatment's effect that runs through it."
+definition = "A mediator is a variable through which a treatment has some or all of its effect: the treatment changes it, and it changes the outcome. Adjusting for it as if it were a confounder can take that part out of the estimate and add bias."
 section = "confounders-colliders-and-mediators"
 
 [concepts.relations]
@@ -260,7 +260,7 @@ contrasts-with = ["g-computation"]
 id = "g-computation"
 term = "g-computation"
 aliases = []
-definition = "g-computation estimates an effect by predicting each user's outcome under each treatment, then averaging the difference over the users that the estimand is about."
+definition = "g-computation is a way to estimate a treatment's average effect while allowing for measured confounders. A model of the outcome, given the treatment and those confounders, predicts each person's outcome with and without the treatment, and the differences are averaged."
 section = "g-computation-by-hand"
 example = "g-computation"
 
@@ -272,7 +272,7 @@ contrasts-with = ["regression-adjustment"]
 id = "nuisance-model"
 term = "nuisance model"
 aliases = []
-definition = "A nuisance model is a fitted model that an estimate needs but that is not itself the target."
+definition = "A nuisance model is a model that has to be fitted to get an estimate but isn't what the analysis is after, such as a model of who gets a treatment when the question is what the treatment does."
 section = "doubly-robust-by-hand"
 
 [concepts.relations]
@@ -331,7 +331,7 @@ part-of = ["double-machine-learning"]
 id = "partially-linear-model"
 term = "partially linear model"
 aliases = []
-definition = "The outcome is a linear function of the treatment, with coefficient θ, plus an unknown function g of the covariates."
+definition = "A partially linear model, in causal inference, describes an outcome as a constant times the treatment, plus an unknown function of the covariates, often fitted by machine learning, plus noise. It gives everyone the same effect; where effects differ, it estimates a weighted average of them."
 section = "double-machine-learning"
 
 [concepts.relations]
@@ -353,7 +353,7 @@ implemented-by = ["doubleml"]
 id = "intention-to-treat-effect"
 term = "intention-to-treat effect"
 aliases = ["ITT"]
-definition = "The intention-to-treat effect (ITT) is the difference in mean outcome between everyone assigned to the offer and everyone not assigned, whether or not they took it up."
+definition = "The intention-to-treat effect (ITT) is the average effect of being assigned to a treatment, such as being sent an offer, whether or not people take it up. When some don't, it's usually smaller than the effect on those who do."
 section = "hold-the-methods-to-a-randomised-benchmark"
 
 [concepts.relations]
@@ -365,21 +365,21 @@ measured-from = ["https://rollingedition.com/concepts/experimentation/ab-test"]
 id = "take-up"
 term = "take-up"
 aliases = []
-definition = "Take-up is the share of the users offered the treatment who take it."
+definition = "Take-up is the share of the people offered something, such as a discount or a treatment, who accept it. The lower it is, the more the offer's average effect is diluted by people who didn't accept."
 section = "hold-the-methods-to-a-randomised-benchmark"
 
 [[concepts]]
 id = "one-sided-non-compliance"
 term = "one-sided non-compliance"
 aliases = []
-definition = "users not offered the treatment cannot take it, so the only users who can take the treatment are the offered ones."
+definition = "One-sided non-compliance, in an experiment, is when people offered a treatment may decline it, but nobody else can get it. Everyone treated is then someone who took up the offer, so the effect on the treated can be estimated if the offer works only through the treatment."
 section = "hold-the-methods-to-a-randomised-benchmark"
 
 [[concepts]]
 id = "conditional-average-treatment-effect"
 term = "conditional average treatment effect"
 aliases = ["CATE"]
-definition = "The CATE is the average treatment effect among units that share given covariates."
+definition = "A conditional average treatment effect (CATE) is a treatment's average effect among people who share the same measured characteristics, such as new customers in one city. Comparing several shows how the effect differs between groups, though not what it is for any one person."
 section = "why-one-average-hides-who-gains"
 
 [concepts.relations]
@@ -481,7 +481,7 @@ implemented-by = ["econml"]
 id = "uplift"
 term = "uplift"
 aliases = []
-definition = "A unit's uplift is the change in its outcome that the treatment causes, used to rank whom to treat."
+definition = "Uplift is the change in an outcome that a treatment causes, usually estimated for people with the same characteristics, such as the extra orders that a discount brings. Ranking people by their predicted uplift is a way to choose whom to treat when the budget can't cover everyone."
 section = "uplift-on-the-discount-offer"
 
 [concepts.relations]
@@ -535,14 +535,14 @@ implemented-by = ["dowhy"]
 id = "negative-control-outcome"
 term = "negative control outcome"
 aliases = ["negative control"]
-definition = "A negative control outcome is an outcome that the treatment cannot cause, but that shares, as nearly as possible, the main outcome's common causes with the treatment."
+definition = "A negative control outcome is an outcome that a treatment can't affect but that shares, as nearly as possible, the hidden causes that could distort the main result. If the same analysis finds an effect on it, beyond chance, that's a warning that the main estimate may be biased too."
 section = "negative-controls"
 
 [[concepts]]
 id = "robustness-value"
 term = "robustness value"
 aliases = []
-definition = "the minimum strength of association that unobserved confounding would need to have, with both the treatment and the outcome, to change the research conclusions"
+definition = "A robustness value is the smallest strength that an unmeasured confounder would need, in its links with both the treatment and the outcome, to change a study's conclusion. A high value means that only a strong confounder could overturn the result, not that there isn't one."
 section = "bound-the-bias-from-what-was-not-logged"
 
 [concepts.relations]
@@ -564,7 +564,7 @@ implemented-by = ["doubleml"]
 id = "e-value"
 term = "E-value"
 aliases = []
-definition = "It is the minimum strength of association, on the risk ratio scale, that unmeasured confounders would need with both the treatment and the outcome to fully explain away a treatment-outcome association, conditional on the measured covariates."
+definition = "An E-value, in causal inference, is the smallest risk ratio that unmeasured confounders would need with both a treatment and an outcome to explain away the whole association seen between them, after allowing for the measured covariates. The larger it is, the stronger the confounding would have to be."
 section = "bound-the-bias-from-what-was-not-logged"
 
 [[concepts]]
@@ -591,7 +591,7 @@ computed-from = ["take-up"]
 id = "exclusion-restriction"
 term = "exclusion restriction"
 aliases = ["exclusion"]
-definition = "The exclusion restriction (exclusion, for short) holds when the instrument affects the outcome only through the treatment."
+definition = "The exclusion restriction (exclusion, for short), in an analysis that uses an instrument such as a random invitation, is the assumption that the instrument affects the outcome only through the treatment. If it also works in another way, that extra effect is wrongly credited to the treatment."
 section = "compliers-always-takers-and-never-takers"
 example = "exclusion-broken"
 
@@ -836,7 +836,7 @@ section = "group-time-effects-by-hand"
 id = "synthetic-control"
 term = "synthetic control"
 aliases = []
-definition = "A synthetic control is a weighted average of untreated units, with non-negative weights summing to one, chosen to track the treated unit before treatment."
+definition = "A synthetic control is a stand-in for one treated unit, such as a region with a new policy, built as a weighted average of untreated ones. Its weights are chosen to track the treated unit before the treatment, so that it can estimate what would have happened without it."
 section = "why-an-average-of-donors-fails"
 example = "synthetic-by-hand"
 
@@ -881,7 +881,7 @@ broader = ["https://rollingedition.com/concepts/experimentation/permutation-test
 id = "regression-discontinuity"
 term = "regression discontinuity"
 aliases = ["RD"]
-definition = "an estimate of the effect at a threshold of a running variable, from the units on either side of it"
+definition = "A regression discontinuity (RD) is a way to estimate a treatment's effect when a cutoff on some score determines who gets it. If nothing else changes at the cutoff, the jump in the outcome between the cases closest to it on each side estimates the effect there."
 section = "read-the-effect-at-a-threshold"
 example = "rd-by-hand"
 
@@ -933,7 +933,7 @@ part-of = ["regression-discontinuity"]
 id = "bias-correction"
 term = "bias correction"
 aliases = []
-definition = "A bias correction subtracts an estimate of the bias from the conventional estimate."
+definition = "A bias correction is a step that removes an estimated systematic error from a result: work out how far off the method tends to be, then subtract that. The error's estimate is uncertain too, so the corrected result usually needs a wider interval."
 section = "bias-corrected-estimate"
 example = "rd-bias-corrected"
 
@@ -1006,7 +1006,7 @@ prerequisite-of = ["d-separation", "backdoor-criterion"]
 id = "front-door-criterion"
 term = "front-door criterion"
 aliases = []
-definition = "When the confounders can't be measured, but the treatment acts only through a variable that can, the effect can be pieced together in two steps: the treatment's effect on that variable, and that variable's effect on the outcome."
+definition = "The front-door criterion is a set of conditions on a causal graph for estimating an effect whose confounders can't be measured. The treatment must act only through a measured variable that has no hidden confounders of its own, and its effect is then pieced together by way of that variable."
 section = "the-front-door-criterion"
 
 [concepts.relations]
