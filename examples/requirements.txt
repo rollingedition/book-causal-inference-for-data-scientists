@@ -208,7 +208,7 @@ patsy==1.0.3
     # via statsmodels
 pexpect==4.9.0
     # via ipython
-pillow==13.0.0
+pillow==13.1.0
     # via matplotlib
 plotly==7.2.0
     # via doubleml
